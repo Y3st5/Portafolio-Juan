@@ -76,7 +76,7 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
 - `id`: identificador único, sin espacios. Se usa para abrir la ficha técnica.
 - `category`: uno de los `id` del array `categories`.
 - `layout`: `featured` (tarjeta grande), `standard` (tarjeta normal) o `wide` (fila completa).
-- `visual`: `sweetdream`, `gremios`, `whatif`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
+- `visual`: `sweetdream`, `gremios`, `whatif`, `fastwaiter`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
 - `mediaCode` y `engine`: etiquetas cortas que aparecen sobre la portada.
 - `tech`: texto técnico de la tarjeta y de la ficha. Acepta un string o un objeto `{ "es": "...", "en": "..." }`.
 - `tags`, `preview`, `title`, `description`: textos bilingües. También aceptan un string si es igual en ambos idiomas.
@@ -87,7 +87,7 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
 
 ### Ficha con capturas
 
-Los proyectos que incluyen `media` abren una ficha ampliada con galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`sweet-dream`](./projects.json), [`duelo-de-gremios`](./projects.json) y [`what-if`](./projects.json) son los ejemplos completos; su material vive en `assets/sweet-dream/`, `assets/duelo-de-gremios/` y `assets/what-if/`.
+Los proyectos que incluyen `media` abren una ficha ampliada con galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`sweet-dream`](./projects.json), [`duelo-de-gremios`](./projects.json), [`what-if`](./projects.json) y [`fast-waiter`](./projects.json) son los ejemplos completos; su material vive en `assets/sweet-dream/`, `assets/duelo-de-gremios/`, `assets/what-if/` y `assets/fast-waiter/`.
 
 ```json
 "media": {
@@ -130,7 +130,7 @@ Los proyectos que incluyen `media` abren una ficha ampliada con galería, descri
 
 ### Arte de la tarjeta
 
-Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-gremios`, `art-whatif`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
+Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-gremios`, `art-whatif`, `art-fastwaiter`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
 
 ## Sweet Dream
 
@@ -173,6 +173,19 @@ La carpeta original `juegos/DueloDeGregios/` se conserva como material fuente.
 | `decisiones.png` | Pantalla de decisión con tres caminos posibles |
 
 La carpeta original `juegos/What-if/` se conserva como material fuente.
+
+## Fast Waiter: Haunted and Restaurant
+
+`juegos/fast-waiter.html` es la ficha de *Fast Waiter: Haunted and Restaurant*, un arcade 2D en pixel art ambientado en un restaurante embrujado. Usa `juegos/juego.css` como base y añade su propio CSS: azul noche, naranja de menú arcade, brillo fantasma en turquesa, tipografía Press Start 2P y marcos de gabinete con trama de píxeles. Sus capturas están en `assets/fast-waiter/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `cover.png` | Portada del disco en la ficha y en el reel del hero |
+| `menu.png` | Menú principal, pantalla de cabecera y portada de la tarjeta |
+| `salon.png` | Salón cenital con mesas y alfombra roja |
+| `clientes.png` | Turno de noche atendiendo mesas |
+
+La carpeta original `juegos/Fast Waiter haunted and restaurant/` se conserva como material fuente.
 
 ## Añadir una categoría
 

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fast Waiter: Haunted and Restaurant es un arcade 2D en pixel art donde sirves mesas en un restaurante embrujado mientras esquivas fantasmas.">
+<meta name="theme-color" content="#0a0d1a">
+<title>Fast Waiter: Haunted and Restaurant · Y3st</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juego.css">
+<style>
+  /* ============================================================
+     FAST WAITER — FICHA AMBIENTADA
+     Arcade pixel art · turno de noche en un restaurante embrujado
+     ============================================================ */
+  :root {
+    --fw-amber: #f0a33c;
+    --fw-amber-soft: #ffd79a;
+    --fw-ghost: #6ee2d6;
+    --fw-blood: #7a1a1c;
+    --fw-ink: #eef1f8;
+    --fw-dim: #9aa4bb;
+    --fw-line: rgba(240, 163, 60, .28);
+    --fw-panel: rgba(15, 20, 36, .82);
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 38% at 50% -6%, rgba(240, 163, 60, .13), transparent 62%),
+      radial-gradient(ellipse 45% 40% at 8% 34%, rgba(110, 226, 214, .1), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 94% 74%, rgba(122, 26, 28, .22), transparent 70%),
+      #0a0d1a;
+    color: var(--fw-ink);
+    font-family: "Space Mono", ui-monospace, monospace;
+    font-size: 1.06rem;
+    line-height: 1.72;
+  }
+
+  /* Trama de píxeles y viñeta. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0/4px 4px,
+      radial-gradient(ellipse at center, transparent 50%, rgba(3, 5, 12, .74) 100%);
+    opacity: .8;
+  }
+
+  main { position: relative; z-index: 1; max-width: 64rem; }
+
+  nav { border-bottom-color: var(--fw-line); }
+  nav a { text-decoration: none; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; color: var(--fw-amber); }
+  nav a:hover { color: var(--fw-amber-soft); }
+
+  a, small, dt { color: var(--fw-amber); }
+
+  .fw-pixel {
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    letter-spacing: .02em;
+    line-height: 1.5;
+  }
+
+  .fw-kicker {
+    margin: 0 0 1.1rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .56rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--fw-ghost);
+    text-shadow: 0 0 14px rgba(110, 226, 214, .45);
+  }
+
+  .fw-header {
+    text-align: center;
+    margin: clamp(2.2rem, 6vw, 4.4rem) 0 2.2rem;
+  }
+
+  h1 {
+    margin: .2rem 0 .55rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-weight: 400;
+    font-size: clamp(1.55rem, 5.2vw, 3rem);
+    line-height: 1.34;
+    letter-spacing: .01em;
+    color: var(--fw-amber);
+    text-shadow:
+      0 3px 0 #8a3f10,
+      0 0 34px rgba(240, 163, 60, .4),
+      0 18px 46px rgba(0, 0, 0, .75);
+  }
+
+  .fw-sub {
+    display: block;
+    margin-top: .7rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: clamp(.62rem, 2.1vw, .92rem);
+    line-height: 1.7;
+    letter-spacing: .04em;
+    color: var(--fw-ghost);
+    text-shadow: 0 0 18px rgba(110, 226, 214, .42);
+  }
+
+  .fw-lede {
+    margin: 1.1rem auto 0;
+    max-width: 56ch;
+    color: #d3d9e6;
+    font-size: clamp(1rem, 1.9vw, 1.16rem);
+  }
+
+  .fw-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: .55rem 1rem;
+    border: 1px solid var(--fw-line);
+    border-radius: .15rem;
+    background: rgba(32, 22, 10, .68);
+    color: var(--fw-amber-soft);
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .5rem;
+    line-height: 1.9;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* Portada del disco y pantalla del menú. */
+  .fw-hero {
+    display: grid;
+    grid-template-columns: minmax(min(100%, 18rem), 22rem) minmax(min(100%, 18rem), 1fr);
+    gap: 2rem;
+    align-items: center;
+    margin: 0 0 2.6rem;
+  }
+  @media (max-width: 760px) {
+    .fw-hero { grid-template-columns: 1fr; }
+  }
+
+  .fw-cover { margin: 0; text-align: center; }
+  .fw-disc {
+    filter: drop-shadow(0 26px 54px rgba(0, 0, 0, .8)) saturate(1.05);
+  }
+  .fw-disc img { display: block; width: 100%; height: auto; }
+
+  /* Pantalla del menú: marco de gabinete arcade. */
+  .fw-screen {
+    position: relative;
+    margin: 0;
+    padding: .6rem;
+    border: 1px solid var(--fw-line);
+    border-radius: .4rem;
+    background: linear-gradient(165deg, rgba(46, 38, 28, .7), rgba(7, 9, 16, .96));
+    box-shadow:
+      0 34px 80px -44px rgba(0, 0, 0, .95),
+      inset 0 0 0 1px rgba(240, 163, 60, .08),
+      inset 0 0 70px rgba(0, 0, 0, .7);
+  }
+  .fw-screen::after {
+    content: "";
+    position: absolute;
+    inset: .6rem;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .24) 0 1px, transparent 1px 3px);
+    opacity: .35;
+    mix-blend-mode: multiply;
+    border-radius: .15rem;
+  }
+  .fw-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .15rem;
+    border: 1px solid rgba(240, 163, 60, .2);
+    image-rendering: pixelated;
+  }
+  .fw-screen figcaption,
+  .fw-cover figcaption {
+    position: relative;
+    z-index: 1;
+    padding: .75rem .35rem .2rem;
+    text-align: center;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .5rem;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fw-dim);
+  }
+
+  /* Galería. */
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.2rem;
+  }
+  .gallery figure {
+    background: var(--fw-panel);
+    border: 1px solid var(--fw-line);
+    border-radius: .3rem;
+    padding: .5rem;
+    box-shadow: inset 0 0 44px rgba(0, 0, 0, .6), 0 16px 40px rgba(0, 0, 0, .5);
+  }
+  .gallery img {
+    height: auto;
+    border-radius: .1rem;
+    border: 1px solid rgba(240, 163, 60, .16);
+    image-rendering: pixelated;
+  }
+  .gallery figcaption {
+    padding: .7rem .35rem .25rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .48rem;
+    line-height: 1.9;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--fw-dim);
+  }
+
+  section, dl {
+    border-top-color: var(--fw-line);
+    margin-top: 2.8rem;
+  }
+
+  h2 {
+    margin: 0 0 1.1rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: clamp(.82rem, 2vw, 1.06rem);
+    font-weight: 400;
+    letter-spacing: .02em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--fw-amber-soft);
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+  }
+  h2::before {
+    content: "";
+    flex: none;
+    width: .55rem;
+    height: .55rem;
+    background: var(--fw-ghost);
+    box-shadow: 0 0 14px rgba(110, 226, 214, .8);
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--fw-line), transparent);
+  }
+
+  p, dd { color: #c8cfdd; max-width: 72ch; }
+
+  /* El turno: pasos del servicio. */
+  .fw-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin-top: 1.3rem;
+  }
+  .fw-step {
+    position: relative;
+    padding: 1.15rem 1.2rem 1.2rem;
+    border: 1px solid rgba(240, 163, 60, .2);
+    border-top: 2px solid var(--fw-amber);
+    border-radius: .2rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(240, 163, 60, .12), transparent 65%),
+      var(--fw-panel);
+  }
+  .fw-step-num {
+    display: block;
+    margin-bottom: .55rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .82rem;
+    color: var(--fw-ghost);
+    text-shadow: 0 0 12px rgba(110, 226, 214, .45);
+  }
+  .fw-step h3 {
+    margin: 0 0 .4rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .6rem;
+    line-height: 1.9;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--fw-amber-soft);
+  }
+  .fw-step p { margin: 0; font-size: .98rem; }
+
+  /* Ficha del juego. */
+  .fw-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1px;
+    background: var(--fw-line);
+    border: 1px solid var(--fw-line);
+    border-radius: .2rem;
+    overflow: hidden;
+  }
+  .fw-facts > div { background: #0f1424; padding: .95rem 1.05rem; }
+  .fw-facts dt {
+    margin: 0 0 .2rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .46rem;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fw-dim);
+  }
+  .fw-facts dd { margin: 0; color: #f4f7ff; }
+
+  /* Sistemas clave. */
+  .fw-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .fw-feature {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgba(240, 163, 60, .16);
+    border-left: 2px solid var(--fw-ghost);
+    border-radius: .15rem;
+    background: linear-gradient(100deg, rgba(24, 32, 48, .7), rgba(10, 13, 26, .35));
+  }
+  .fw-feature h3 {
+    margin: 0 0 .45rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .58rem;
+    line-height: 1.9;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--fw-amber-soft);
+  }
+  .fw-feature p { margin: 0; font-size: .98rem; }
+
+  /* Ficha técnica. */
+  .fw-tech { display: grid; gap: .5rem; }
+  .fw-tech > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, .38fr) 1fr;
+    gap: 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px dashed rgba(240, 163, 60, .16);
+  }
+  .fw-tech dt {
+    margin: 0;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .46rem;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fw-dim);
+  }
+  .fw-tech dd { margin: 0; }
+
+  .fw-deep { display: grid; gap: 1rem; margin-top: 2.8rem; }
+  .fw-deep > div {
+    padding: 1rem 1.15rem;
+    border-left: 2px solid var(--fw-amber);
+    background: linear-gradient(90deg, rgba(48, 34, 16, .5), transparent 80%);
+  }
+  .fw-deep strong {
+    display: block;
+    margin-bottom: .35rem;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .5rem;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fw-ghost);
+  }
+  .fw-deep p { margin: 0; }
+
+  .fw-note {
+    margin-top: 2.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--fw-line);
+    border-radius: .2rem;
+    color: var(--fw-dim);
+    font-size: .94rem;
+  }
+
+  .fw-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin-top: 2.2rem;
+    padding: .75rem 1.35rem;
+    border: 1px solid var(--fw-line);
+    border-radius: .15rem;
+    background: rgba(32, 22, 10, .68);
+    color: var(--fw-amber-soft);
+    text-decoration: none;
+    font-family: "Press Start 2P", ui-monospace, monospace;
+    font-size: .5rem;
+    line-height: 1.9;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .fw-back:hover { background: rgba(58, 38, 14, .85); border-color: var(--fw-amber); }
+
+  @media (max-width: 520px) {
+    h1 { font-size: clamp(1.25rem, 7.6vw, 1.9rem); }
+    .fw-sub { font-size: .58rem; line-height: 1.8; }
+    .fw-tech > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fw-screen::after { opacity: .22; }
+  }
+</style>
+<script defer src="idioma.js"></script>
+</head>
+<body style="--accent:#f0a33c">
+<main>
+  <nav><a href="../index.html#proyectos">Y3st / <span data-en="Projects">Proyectos</span></a></nav>
+
+  <header class="fw-header">
+    <p class="fw-kicker" data-en="Playable prototype // night shift">Prototipo jugable // turno de noche</p>
+    <h1>FAST WAITER</h1>
+    <span class="fw-sub" data-en="Haunted and Restaurant">Haunted and Restaurant</span>
+    <p class="fw-lede" data-en="You are the fastest waiter in a haunted restaurant. Serve every order on time, dodge the ghosts and survive the night shift.">Eres el mesero más rápido de un restaurante embrujado. Sirve cada pedido a tiempo, esquiva a los fantasmas y sobrevive al turno de noche.</p>
+    <span class="fw-tag" data-en="2D arcade · pixel art · horror comedy">Arcade 2D · pixel art · terror cómico</span>
+  </header>
+
+  <div class="fw-hero">
+    <figure class="fw-cover">
+      <div class="fw-disc">
+        <img src="../assets/fast-waiter/cover.png" alt="Disco de Fast Waiter: Haunted and Restaurant en pixel art, con el mesero huyendo de dos fantasmas frente a un restaurante embrujado." width="1254" height="1254" loading="eager" decoding="async">
+      </div>
+      <figcaption data-en="Official disc cover">Portada del disco</figcaption>
+    </figure>
+
+    <figure class="fw-screen">
+      <img src="../assets/fast-waiter/menu.png" alt="Menú principal de Fast Waiter: Haunted and Restaurant con el logotipo pixelado en naranja, las opciones PlayGame, Options y QuitGame, un mesero corriendo con platos y dos fantasmas frente a una mansión embrujada." width="836" height="485" loading="eager" decoding="async">
+      <figcaption data-en="Main menu // PlayGame, Options, QuitGame">Menú principal // PlayGame, Options, QuitGame</figcaption>
+    </figure>
+  </div>
+
+  <div class="gallery">
+    <figure>
+      <img src="../assets/fast-waiter/salon.png" alt="Salón del restaurante en vista cenital con mesas cuadradas, alfombra roja y el mesero en el centro." width="830" height="471" loading="lazy" decoding="async">
+      <figcaption><span data-en="Dining room // tables and red carpet">Salón // mesas y alfombra roja</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/fast-waiter/clientes.png" alt="El mesero junto a una clienta en el salón, con otra figura asomada al fondo entre las mesas." width="850" height="470" loading="lazy" decoding="async">
+      <figcaption><span data-en="Night shift // serving without stopping">Turno de noche // atender sin dejar de correr</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2 data-en="Overview">Descripción general</h2>
+    <p data-en="Fast Waiter: Haunted and Restaurant is a 2D pixel-art arcade game where waiting tables meets a haunted house. The shift takes place in a top-down restaurant floor with tables, a red carpet and waiting customers. The player runs from table to table with the plates in hand while ghosts roam the room. Serving fast keeps customers happy; standing still or taking too long turns the night into a chase. The main menu, with its pixel logo and the waiter fleeing two spectres, sums up the tone: arcade horror comedy.">Fast Waiter: Haunted and Restaurant es un arcade 2D en pixel art donde el trabajo de mesero se cruza con una casa embrujada. El turno transcurre en un salón de restaurante de vista cenital, con mesas, alfombra roja y clientes esperando. El jugador corre de mesa en mesa con los platos en la mano mientras los fantasmas recorren el local. Servir rápido mantiene contentos a los clientes; quedarse quieto o tardar demasiado convierte la noche en una persecución. El menú principal, con su logotipo pixelado y el mesero huyendo de dos espectros, resume el tono: terror cómico arcade.</p>
+  </section>
+
+  <section>
+    <h2 data-en="The shift">El turno</h2>
+    <div class="fw-steps">
+      <article class="fw-step">
+        <span class="fw-step-num" aria-hidden="true">01</span>
+        <h3 data-en="Take the order">Toma el pedido</h3>
+        <p data-en="Reach the table before the customer loses patience. The clock starts the moment the order appears.">Llega a la mesa antes de que el cliente pierda la paciencia. El reloj arranca en el momento en que aparece el pedido.</p>
+      </article>
+      <article class="fw-step">
+        <span class="fw-step-num" aria-hidden="true">02</span>
+        <h3 data-en="Serve without stopping">Sirve sin parar</h3>
+        <p data-en="Carry the plates across a room full of tables and narrow aisles. Every delivery buys you a few more seconds of shift.">Lleva los platos por un salón lleno de mesas y pasillos estrechos. Cada entrega te compra unos segundos más de turno.</p>
+      </article>
+      <article class="fw-step">
+        <span class="fw-step-num" aria-hidden="true">03</span>
+        <h3 data-en="Dodge and return">Esquiva y vuelve</h3>
+        <p data-en="Ghosts patrol the restaurant. Crossing paths with one interrupts the service, so the route matters as much as the speed.">Los fantasmas patrullan el restaurante. Cruzarse con uno interrumpe el servicio, así que la ruta importa tanto como la velocidad.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Game facts">Ficha del juego</h2>
+    <dl class="fw-facts">
+      <div><dt data-en="Genre">Género</dt><dd data-en="Horror-comedy arcade">Arcade de terror cómico</dd></div>
+      <div><dt data-en="View">Vista</dt><dd data-en="2D top-down">Cenital 2D</dd></div>
+      <div><dt data-en="Art">Arte</dt><dd>Pixel art</dd></div>
+      <div><dt data-en="Platform">Plataforma</dt><dd>PC</dd></div>
+      <div><dt data-en="Mode">Modo</dt><dd data-en="Single player">Un jugador</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="Prototype">Prototipo</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="Key systems">Sistemas clave</h2>
+    <div class="fw-features">
+      <article class="fw-feature">
+        <h3 data-en="Race the clock">Sirve contra reloj</h3>
+        <p data-en="Every order has its time window: reaching the table late costs points and customers, and the shift never stops.">Cada pedido tiene su ventana de tiempo: llegar tarde a la mesa cuesta puntos y clientes, y el turno no se detiene.</p>
+      </article>
+      <article class="fw-feature">
+        <h3 data-en="Ghosts in the dining room">Fantasmas en el salón</h3>
+        <p data-en="Spectres patrol the room while the waiter delivers plates. Crossing paths with one interrupts service and forces you to improvise.">Los espectros patrullan el local mientras el mesero reparte platos. Cruzarse con uno interrumpe el servicio y obliga a improvisar.</p>
+      </article>
+      <article class="fw-feature">
+        <h3 data-en="One room, many tables">Un salón, muchas mesas</h3>
+        <p data-en="The top-down view turns the restaurant into a maze of tables and aisles: the shortest route is rarely the safest one.">La vista cenital convierte el restaurante en un laberinto de mesas y pasillos: la ruta más corta rara vez es la más segura.</p>
+      </article>
+      <article class="fw-feature">
+        <h3 data-en="Comedy tone">Tono de comedia</h3>
+        <p data-en="Pixel art and the waiter's panicked faces keep the horror playful: the goal is to finish the shift, not to survive a drama.">El pixel art y las caras de susto del mesero mantienen el miedo en clave de humor: el objetivo es terminar el turno, no sobrevivir a un drama.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Tech sheet">Ficha técnica</h2>
+    <dl class="fw-tech">
+      <div><dt data-en="Format">Formato</dt><dd data-en="2D pixel-art arcade">Arcade 2D en pixel art</dd></div>
+      <div><dt data-en="View">Vista</dt><dd data-en="Top-down">Cenital</dd></div>
+      <div><dt data-en="Interface">Interfaz</dt><dd data-en="Main menu and shift HUD">Menú principal y HUD de turno</dd></div>
+      <div><dt data-en="Controls">Controles</dt><dd data-en="Keyboard">Teclado</dd></div>
+      <div><dt data-en="Art">Arte</dt><dd data-en="Pixel-art sprites and rooms">Sprites y escenarios pixel art</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="Playable prototype">Prototipo jugable</dd></div>
+    </dl>
+  </section>
+
+  <section class="fw-deep">
+    <h2 data-en="Behind the prototype">Detrás del prototipo</h2>
+    <div>
+      <strong data-en="The challenge">El reto</strong>
+      <p data-en="Keep a dining room full of tables readable while the player runs, serves orders and dodges ghosts on the same screen.">Hacer legible un salón lleno de mesas mientras el jugador corre, sirve pedidos y esquiva fantasmas en la misma pantalla.</p>
+    </div>
+    <div>
+      <strong data-en="Implementation">Implementación</strong>
+      <p data-en="Fixed top-down view, a red carpet as a visual route guide and high-contrast sprites that separate the waiter, customers and spectres. The pixel menu sets the horror-comedy tone from the first screen.">Vista cenital fija, alfombra roja como guía visual del recorrido y sprites de alto contraste para separar al mesero, los clientes y los espectros. El menú pixelado traduce el tono de comedia de terror desde la primera pantalla.</p>
+    </div>
+    <div>
+      <strong data-en="Current build">Estado actual</strong>
+      <p data-en="Playable prototype with main menu, top-down dining room, characters and a service route between tables.">Prototipo jugable con menú principal, salón cenital, personajes y recorrido de servicio entre mesas.</p>
+    </div>
+  </section>
+
+  <p class="fw-note" data-en="Prototype in development. Screenshots come from the current build; the HUD still shows placeholder text and systems may change.">Prototipo en desarrollo. Las capturas pertenecen a la build actual; el HUD conserva textos de prueba y los sistemas pueden cambiar.</p>
+
+  <a class="fw-back" href="../index.html#proyectos">← <span data-en="Back to projects">Volver a proyectos</span></a>
+</main>
+</body>
+</html>

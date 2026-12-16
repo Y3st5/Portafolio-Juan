@@ -5,7 +5,8 @@
   const slides = [
     {id:'sweet-dream', title:'Sweet Dream', tech:'Unity / Terror', page:'./juegos/sweet-dream.html', key:'sweet', art:'assets/sweet-dream/cover.png'},
     {id:'duelo-de-gremios', title:'Duelo de Gremios', tech:'Web / Duelos', page:'./juegos/duelo-de-gremios.html', key:'gremios', art:'assets/duelo-de-gremios/cover.png'},
-    {id:'what-if', title:'¿Y si...? Perú', tech:'Novela visual / Historia', page:'./juegos/what-if.html', key:'whatif', art:'assets/what-if/cover.png'}
+    {id:'what-if', title:'¿Y si...? Perú', tech:'Novela visual / Historia', page:'./juegos/what-if.html', key:'whatif', art:'assets/what-if/cover.png'},
+    {id:'fast-waiter', title:'Fast Waiter', tech:'Pixel art / Arcade', page:'./juegos/fast-waiter.html', key:'fastwaiter', art:'assets/fast-waiter/cover.png'}
   ];
   let index = 0;
   let drag = null;

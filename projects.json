@@ -855,9 +855,279 @@
       "page": "./juegos/what-if.html"
     },
     {
+      "id": "fast-waiter",
+      "category": "videojuegos",
+      "layout": "standard",
+      "visual": "fastwaiter",
+      "mediaCode": "GAME.04",
+      "engine": "PIXEL ART",
+      "tech": {
+        "es": "Pixel art • Arcade • Terror cómico",
+        "en": "Pixel art • Arcade • Horror comedy"
+      },
+      "tags": {
+        "es": "VIDEOJUEGO // ARCADE DE TERROR CÓMICO",
+        "en": "GAME // HORROR-COMEDY ARCADE"
+      },
+      "preview": {
+        "es": "PROTOTIPO",
+        "en": "PROTOTYPE"
+      },
+      "title": {
+        "es": "Fast Waiter: Haunted and Restaurant",
+        "en": "Fast Waiter: Haunted and Restaurant"
+      },
+      "description": {
+        "es": "Eres el mesero más rápido de un restaurante embrujado. Sirve los pedidos a tiempo, esquiva a los fantasmas y sobrevive al turno de noche.",
+        "en": "You are the fastest waiter in a haunted restaurant. Deliver orders on time, dodge the ghosts and survive the night shift."
+      },
+      "media": {
+        "gallery": [
+          {
+            "src": "./assets/fast-waiter/menu.png",
+            "alt": {
+              "es": "Menú principal de Fast Waiter con el logotipo pixelado, las opciones PlayGame, Options y QuitGame, un mesero corriendo con platos y dos fantasmas.",
+              "en": "Fast Waiter main menu with the pixel logo, PlayGame, Options and QuitGame, a waiter running with plates and two ghosts."
+            },
+            "caption": {
+              "es": "Menú principal // PlayGame, Options, QuitGame",
+              "en": "Main menu // PlayGame, Options, QuitGame"
+            }
+          },
+          {
+            "src": "./assets/fast-waiter/salon.png",
+            "alt": {
+              "es": "Salón del restaurante en vista cenital con mesas, alfombra roja y el mesero protagonista en el centro.",
+              "en": "Top-down restaurant floor with tables, a red carpet and the waiter protagonist in the middle."
+            },
+            "caption": {
+              "es": "Salón // mesas y alfombra roja",
+              "en": "Dining room // tables and red carpet"
+            }
+          },
+          {
+            "src": "./assets/fast-waiter/clientes.png",
+            "alt": {
+              "es": "El mesero junto a una clienta en el salón, con otra figura asomada al fondo entre las mesas.",
+              "en": "The waiter next to a customer in the dining room, with another figure peeking in the background among the tables."
+            },
+            "caption": {
+              "es": "Turno de noche // atender sin dejar de correr",
+              "en": "Night shift // serving without stopping"
+            }
+          }
+        ]
+      },
+      "sheet": {
+        "eyebrow": {
+          "es": "PROTOTIPO JUGABLE // TURNO DE NOCHE",
+          "en": "PLAYABLE PROTOTYPE // NIGHT SHIFT"
+        },
+        "overview": {
+          "es": "Fast Waiter: Haunted and Restaurant es un arcade 2D en pixel art donde el trabajo de mesero se cruza con una casa embrujada. El turno transcurre en un salón de restaurante de vista cenital, con mesas, alfombra roja y clientes esperando. El jugador corre de mesa en mesa con los platos en la mano mientras los fantasmas recorren el local. Servir rápido mantiene contentos a los clientes; quedarse quieto o tardar demasiado convierte la noche en una persecución. El menú principal, con su logotipo pixelado y el mesero huyendo de dos espectros, resume el tono: terror cómico arcade.",
+          "en": "Fast Waiter: Haunted and Restaurant is a 2D pixel-art arcade game where waiting tables meets a haunted house. The shift takes place in a top-down restaurant floor with tables, a red carpet and waiting customers. The player runs from table to table with the plates in hand while ghosts roam the room. Serving fast keeps customers happy; standing still or taking too long turns the night into a chase. The main menu, with its pixel logo and the waiter fleeing two spectres, sums up the tone: arcade horror comedy."
+        },
+        "facts": [
+          {
+            "label": {
+              "es": "Género",
+              "en": "Genre"
+            },
+            "value": {
+              "es": "Arcade de terror cómico",
+              "en": "Horror-comedy arcade"
+            }
+          },
+          {
+            "label": {
+              "es": "Vista",
+              "en": "View"
+            },
+            "value": {
+              "es": "Cenital 2D",
+              "en": "2D top-down"
+            }
+          },
+          {
+            "label": {
+              "es": "Arte",
+              "en": "Art"
+            },
+            "value": {
+              "es": "Pixel art",
+              "en": "Pixel art"
+            }
+          },
+          {
+            "label": {
+              "es": "Plataforma",
+              "en": "Platform"
+            },
+            "value": {
+              "es": "PC",
+              "en": "PC"
+            }
+          },
+          {
+            "label": {
+              "es": "Modo",
+              "en": "Mode"
+            },
+            "value": {
+              "es": "Un jugador",
+              "en": "Single player"
+            }
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Prototipo",
+              "en": "Prototype"
+            }
+          }
+        ],
+        "features": [
+          {
+            "title": {
+              "es": "Sirve contra reloj",
+              "en": "Race the clock"
+            },
+            "text": {
+              "es": "Cada pedido tiene su ventana de tiempo: llegar tarde a la mesa cuesta puntos y clientes, y el turno no se detiene.",
+              "en": "Every order has its time window: reaching the table late costs points and customers, and the shift never stops."
+            }
+          },
+          {
+            "title": {
+              "es": "Fantasmas en el salón",
+              "en": "Ghosts in the dining room"
+            },
+            "text": {
+              "es": "Los espectros patrullan el local mientras el mesero reparte platos. Cruzarse con uno interrumpe el servicio y obliga a improvisar.",
+              "en": "Spectres patrol the room while the waiter delivers plates. Crossing paths with one interrupts service and forces you to improvise."
+            }
+          },
+          {
+            "title": {
+              "es": "Un salón, muchas mesas",
+              "en": "One room, many tables"
+            },
+            "text": {
+              "es": "La vista cenital convierte el restaurante en un laberinto de mesas y pasillos: la ruta más corta rara vez es la más segura.",
+              "en": "The top-down view turns the restaurant into a maze of tables and aisles: the shortest route is rarely the safest one."
+            }
+          },
+          {
+            "title": {
+              "es": "Tono de comedia",
+              "en": "Comedy tone"
+            },
+            "text": {
+              "es": "El pixel art y las caras de susto del mesero mantienen el miedo en clave de humor: el objetivo es terminar el turno, no sobrevivir a un drama.",
+              "en": "Pixel art and the waiter's panicked faces keep the horror playful: the goal is to finish the shift, not to survive a drama."
+            }
+          }
+        ],
+        "tech": [
+          {
+            "label": {
+              "es": "Formato",
+              "en": "Format"
+            },
+            "value": {
+              "es": "Arcade 2D en pixel art",
+              "en": "2D pixel-art arcade"
+            }
+          },
+          {
+            "label": {
+              "es": "Vista",
+              "en": "View"
+            },
+            "value": {
+              "es": "Cenital",
+              "en": "Top-down"
+            }
+          },
+          {
+            "label": {
+              "es": "Interfaz",
+              "en": "Interface"
+            },
+            "value": {
+              "es": "Menú principal y HUD de turno",
+              "en": "Main menu and shift HUD"
+            }
+          },
+          {
+            "label": {
+              "es": "Controles",
+              "en": "Controls"
+            },
+            "value": {
+              "es": "Teclado",
+              "en": "Keyboard"
+            }
+          },
+          {
+            "label": {
+              "es": "Arte",
+              "en": "Art"
+            },
+            "value": {
+              "es": "Sprites y escenarios pixel art",
+              "en": "Pixel-art sprites and rooms"
+            }
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Prototipo jugable",
+              "en": "Playable prototype"
+            }
+          }
+        ],
+        "note": {
+          "es": "Prototipo en desarrollo. Las capturas pertenecen a la build actual; el HUD conserva textos de prueba y los sistemas pueden cambiar.",
+          "en": "Prototype in development. Screenshots come from the current build; the HUD still shows placeholder text and systems may change."
+        }
+      },
+      "specs": [
+        "ARCADE",
+        "PIXEL ART",
+        "FANTASMAS"
+      ],
+      "link": {
+        "url": "",
+        "label": {
+          "es": "Ver ficha",
+          "en": "View sheet"
+        }
+      },
+      "details": {
+        "es": {
+          "challenge": "Hacer legible un salón lleno de mesas mientras el jugador corre, sirve pedidos y esquiva fantasmas en la misma pantalla.",
+          "solution": "Vista cenital fija, alfombra roja como guía visual del recorrido y sprites de alto contraste para separar al mesero, los clientes y los espectros. El menú pixelado traduce el tono de comedia de terror desde la primera pantalla.",
+          "metrics": "Prototipo jugable con menú principal, salón cenital, personajes y recorrido de servicio entre mesas."
+        },
+        "en": {
+          "challenge": "Keep a dining room full of tables readable while the player runs, serves orders and dodges ghosts on the same screen.",
+          "solution": "Fixed top-down view, a red carpet as a visual route guide and high-contrast sprites that separate the waiter, customers and spectres. The pixel menu sets the horror-comedy tone from the first screen.",
+          "metrics": "Playable prototype with main menu, top-down dining room, characters and a service route between tables."
+        }
+      },
+      "page": "./juegos/fast-waiter.html"
+    },
+    {
       "id": "sim1",
       "category": "simulaciones",
-      "layout": "standard",
+      "layout": "wide",
       "visual": "fluid",
       "mediaCode": "SYS.01",
       "engine": "UE5",

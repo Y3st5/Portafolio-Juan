@@ -2680,6 +2680,11 @@ h2 {
 .game-disc[data-cover="whatif"] .disc-art { inset:0; width:100%; height:100%; object-fit:contain; border-radius:0; transform:none; -webkit-mask-image:none; mask-image:none; }
 .game-disc[data-cover="whatif"]::after { display:none; }
 .game-disc[data-cover="whatif"] .disc-name { display:none; }
+/* Fast Waiter: disco con transparencia y orificio propios. */
+.game-disc[data-cover="fastwaiter"] { background:#0a0d1a; }
+.game-disc[data-cover="fastwaiter"] .disc-art { inset:0; width:100%; height:100%; object-fit:contain; border-radius:0; transform:none; -webkit-mask-image:none; mask-image:none; }
+.game-disc[data-cover="fastwaiter"]::after { display:none; }
+.game-disc[data-cover="fastwaiter"] .disc-name { display:none; }
 .featured-reel .reel-sheet { background:#222e40; color:white; padding:.65rem 1rem; border:1px solid #48566d; border-radius:2rem; }
 
 /* Sweet Dream: ficha de terror dentro del archivo de proyectos. */
@@ -2706,6 +2711,14 @@ h2 {
 .card[data-project-id="what-if"] .tag { color:#f4e6c2; border-color:rgba(201,162,74,.4); border-left-color:#c9a24a; background:rgba(24,22,14,.82); }
 .card[data-project-id="what-if"] .media-engine { color:#e8d3a0; border-color:rgba(201,162,74,.28); }
 .card[data-project-id="what-if"] .card-media:hover .card-art { filter:saturate(1.05) contrast(1.04) brightness(1.02); }
+
+/* Fast Waiter: tarjeta arcade con naranja de menú y brillo fantasma. */
+.card[data-project-id="fast-waiter"] { border-color:rgba(240,163,60,.3); }
+.card[data-project-id="fast-waiter"]::before { background:linear-gradient(90deg,transparent,rgba(240,163,60,.8),rgba(110,226,214,.4),transparent); opacity:.7; }
+.card[data-project-id="fast-waiter"]:hover { border-color:rgba(240,163,60,.68); box-shadow:0 30px 90px -40px rgba(240,163,60,.34),0 0 0 1px rgba(240,163,60,.14); }
+.card[data-project-id="fast-waiter"] .tag { color:#ffe6bd; border-color:rgba(240,163,60,.42); border-left-color:#f0a33c; background:rgba(40,24,8,.8); }
+.card[data-project-id="fast-waiter"] .media-engine { color:#9ff2e6; border-color:rgba(110,226,214,.28); }
+.card[data-project-id="fast-waiter"] .card-media:hover .card-art { filter:saturate(1.12) contrast(1.06) brightness(1.04); }
 
 /* Full-width studio behind the hero content. */
 .hero { isolation:isolate; max-width:none; min-height:85svh; padding-inline:max(var(--gutter),calc((100% - 76rem)/2)); }
