@@ -285,6 +285,576 @@
       "page": "./juegos/sweet-dream.html"
     },
     {
+      "id": "duelo-de-gremios",
+      "category": "videojuegos",
+      "layout": "standard",
+      "visual": "gremios",
+      "mediaCode": "GAME.02",
+      "engine": "WEB",
+      "tech": {
+        "es": "Web • Turnos • PvP",
+        "en": "Web • Turn-based • PvP"
+      },
+      "tags": {
+        "es": "VIDEOJUEGO // DUELOS POR TURNOS",
+        "en": "GAME // TURN-BASED DUELS"
+      },
+      "preview": {
+        "es": "DEMO PvP",
+        "en": "PvP DEMO"
+      },
+      "title": {
+        "es": "Duelo de Gremios",
+        "en": "Guild Duel"
+      },
+      "description": {
+        "es": "Duelos por turnos entre gremios rivales. Elige guerrero, maga o asesino y pelea al mejor de cinco rondas por el control de la arena.",
+        "en": "Turn-based duels between rival guilds. Choose a warrior, a mage or an assassin and fight best-of-five rounds for control of the arena."
+      },
+      "media": {
+        "gallery": [
+          {
+            "src": "./assets/duelo-de-gremios/menu.png",
+            "alt": {
+              "es": "Menú principal de Duelo de Gremios con el logotipo dorado, un guerrero, una maga y un asesino sobre un castillo de fantasía.",
+              "en": "Duelo de Gremios main menu with the golden logo, a warrior, a mage and an assassin over a fantasy castle."
+            },
+            "caption": {
+              "es": "Menú principal // Jugar, Duelos, Tienda y Ajustes",
+              "en": "Main menu // Play, Duels, Shop and Settings"
+            }
+          },
+          {
+            "src": "./assets/duelo-de-gremios/duelos.png",
+            "alt": {
+              "es": "Pantalla de duelos activos con dos rivales de práctica, el indicador Tu turno y el botón Nuevo duelo.",
+              "en": "Active duels screen with two practice rivals, the Your turn indicator and the New duel button."
+            },
+            "caption": {
+              "es": "Duelos activos y rival de práctica",
+              "en": "Active duels and practice rival"
+            }
+          },
+          {
+            "src": "./assets/duelo-de-gremios/luchadores.png",
+            "alt": {
+              "es": "Selección de luchador con tres clases: Guerrero, Maga y Asesino, en una sala de gremio iluminada por antorchas.",
+              "en": "Fighter selection with three classes: Warrior, Mage and Assassin, in a guild hall lit by torches."
+            },
+            "caption": {
+              "es": "Selección de luchador // tres clases",
+              "en": "Fighter selection // three classes"
+            }
+          },
+          {
+            "src": "./assets/duelo-de-gremios/combate.png",
+            "alt": {
+              "es": "Arena de combate por turnos con la maga frente al guerrero, el marcador Tú 1 : IA 0 y la ronda 1.",
+              "en": "Turn-based combat arena with the mage facing the warrior, the You 1 : AI 0 score and round 1."
+            },
+            "caption": {
+              "es": "Ronda 1 // Maga vs. Guerrero",
+              "en": "Round 1 // Mage vs. Warrior"
+            }
+          }
+        ]
+      },
+      "sheet": {
+        "eyebrow": {
+          "es": "DEMO PvP // MEJOR DE CINCO",
+          "en": "PvP DEMO // BEST OF FIVE"
+        },
+        "overview": {
+          "es": "Duelo de Gremios es un juego de duelos por turnos ambientado en una arena de fantasía donde tres gremios se disputan el control del castillo. Antes de cada enfrentamiento el jugador elige entre Guerrero, Maga y Asesino, cada uno con una identidad visual y un estilo de combate propio. Los duelos se juegan al mejor de cinco rondas y alternan turnos con un temporizador, de modo que cada decisión pesa: atacar, esperar o leer el movimiento del rival. El menú reúne Duelos, Tienda y Ajustes, y la pantalla de duelos activos permite retomar partidas o crear un duelo de práctica contra la IA.",
+          "en": "Duelo de Gremios is a turn-based duelling game set in a fantasy arena where three guilds fight for control of the castle. Before each match the player picks between Warrior, Mage and Assassin, each with its own visual identity and combat style. Duels are played best-of-five and alternate turns on a timer, so every decision matters: attack, wait or read the opponent's move. The menu gathers Duels, Shop and Settings, and the active duels screen lets you resume matches or start a practice duel against the AI."
+        },
+        "facts": [
+          {
+            "label": {
+              "es": "Género",
+              "en": "Genre"
+            },
+            "value": {
+              "es": "Duelos por turnos",
+              "en": "Turn-based duels"
+            }
+          },
+          {
+            "label": {
+              "es": "Modo",
+              "en": "Mode"
+            },
+            "value": {
+              "es": "1v1 · mejor de cinco rondas",
+              "en": "1v1 · best of five rounds"
+            }
+          },
+          {
+            "label": {
+              "es": "Clases",
+              "en": "Classes"
+            },
+            "value": {
+              "es": "Guerrero, Maga y Asesino",
+              "en": "Warrior, Mage and Assassin"
+            }
+          },
+          {
+            "label": {
+              "es": "Plataforma",
+              "en": "Platform"
+            },
+            "value": {
+              "es": "Web",
+              "en": "Web"
+            }
+          },
+          {
+            "label": {
+              "es": "Ambientación",
+              "en": "Setting"
+            },
+            "value": {
+              "es": "Arena de gremios de fantasía",
+              "en": "Fantasy guild arena"
+            }
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Demo PvP con IA de práctica",
+              "en": "PvP demo with practice AI"
+            }
+          }
+        ],
+        "features": [
+          {
+            "title": {
+              "es": "Tres clases",
+              "en": "Three classes"
+            },
+            "text": {
+              "es": "Guerrero, Maga y Asesino comparten arena pero no estilo: cada uno define el ritmo del duelo y la forma de presionar al rival.",
+              "en": "Warrior, Mage and Assassin share the arena but not the style: each one sets the pace of the duel and how to pressure the opponent."
+            }
+          },
+          {
+            "title": {
+              "es": "Mejor de cinco",
+              "en": "Best of five"
+            },
+            "text": {
+              "es": "Las partidas se resuelven por rondas con marcador visible, obligando a adaptar la estrategia según el resultado parcial.",
+              "en": "Matches are decided over rounds with a visible score, forcing you to adapt your strategy to the current result."
+            }
+          },
+          {
+            "title": {
+              "es": "Turnos con temporizador",
+              "en": "Timed turns"
+            },
+            "text": {
+              "es": "El indicador de turno y el tiempo límite mantienen el duelo en movimiento; si el rival no responde, la partida lo refleja en pantalla.",
+              "en": "The turn indicator and time limit keep the duel moving; if the rival does not respond, the match reflects it on screen."
+            }
+          },
+          {
+            "title": {
+              "es": "Duelos activos",
+              "en": "Active duels"
+            },
+            "text": {
+              "es": "Una lista de partidas en curso permite retomar enfrentamientos o abrir un duelo de práctica contra la IA desde el mismo panel.",
+              "en": "A list of ongoing matches lets you resume fights or open a practice duel against the AI from the same panel."
+            }
+          }
+        ],
+        "tech": [
+          {
+            "label": {
+              "es": "Plataforma",
+              "en": "Platform"
+            },
+            "value": "Web"
+          },
+          {
+            "label": {
+              "es": "Interfaz",
+              "en": "Interface"
+            },
+            "value": {
+              "es": "Pantallas de menú, duelos, selección y combate",
+              "en": "Menu, duels, selection and combat screens"
+            }
+          },
+          {
+            "label": {
+              "es": "Combate",
+              "en": "Combat"
+            },
+            "value": {
+              "es": "Turnos alternos · rondas · temporizador",
+              "en": "Alternating turns · rounds · timer"
+            }
+          },
+          {
+            "label": {
+              "es": "Clases",
+              "en": "Classes"
+            },
+            "value": {
+              "es": "Guerrero · Maga · Asesino",
+              "en": "Warrior · Mage · Assassin"
+            }
+          },
+          {
+            "label": {
+              "es": "Progresión",
+              "en": "Progression"
+            },
+            "value": {
+              "es": "Tienda y configuración de partida",
+              "en": "Shop and match settings"
+            }
+          },
+          {
+            "label": {
+              "es": "IA",
+              "en": "AI"
+            },
+            "value": {
+              "es": "Rival de práctica",
+              "en": "Practice rival"
+            }
+          }
+        ],
+        "note": {
+          "es": "Demo en desarrollo. Las capturas pertenecen a la build actual y los sistemas de duelo pueden cambiar.",
+          "en": "Demo in development. Screenshots come from the current build and duel systems may change."
+        }
+      },
+      "specs": [
+        "TURNOS",
+        "PVP",
+        "FANTASÍA"
+      ],
+      "link": {
+        "url": "",
+        "label": {
+          "es": "Ver ficha",
+          "en": "View sheet"
+        }
+      },
+      "details": {
+        "es": {
+          "challenge": "Mantener legible un duelo por turnos con tres clases distintas, marcador por rondas y un temporizador que no corte el ritmo de la partida.",
+          "solution": "Pantallas separadas para menú, duelos, selección y combate, con una jerarquía clara del estado de la partida: ronda, marcador, turno activo y tiempo restante. La selección de luchador presenta las tres clases con la misma importancia visual.",
+          "metrics": "Demo jugable con selección de luchador, duelos de práctica, marcador al mejor de cinco y flujo completo desde el menú hasta el combate."
+        },
+        "en": {
+          "challenge": "Keep a turn-based duel readable with three different classes, a round score and a timer that does not break the pace of the match.",
+          "solution": "Separate screens for menu, duels, selection and combat, with a clear hierarchy of match state: round, score, active turn and remaining time. The fighter selection presents all three classes with equal visual weight.",
+          "metrics": "Playable demo with fighter selection, practice duels, best-of-five scoring and a complete flow from menu to combat."
+        }
+      },
+      "page": "./juegos/duelo-de-gremios.html"
+    },
+    {
+      "id": "what-if",
+      "category": "videojuegos",
+      "layout": "standard",
+      "visual": "whatif",
+      "mediaCode": "GAME.03",
+      "engine": "NOVELA",
+      "tech": {
+        "es": "Novela visual • Historia alternativa",
+        "en": "Visual novel • Alternate history"
+      },
+      "tags": {
+        "es": "VIDEOJUEGO // NOVELA VISUAL",
+        "en": "GAME // VISUAL NOVEL"
+      },
+      "preview": {
+        "es": "PROTOTIPO v0.1",
+        "en": "PROTOTYPE v0.1"
+      },
+      "title": {
+        "es": "¿Y si...? Perú",
+        "en": "What If...? Peru"
+      },
+      "description": {
+        "es": "Novela visual de historia alternativa: revive la Guerra del Pacífico y descubre qué habría pasado si el Perú hubiera tomado otras decisiones.",
+        "en": "Alternate-history visual novel: relive the War of the Pacific and discover what might have happened if Peru had made different decisions."
+      },
+      "media": {
+        "gallery": [
+          {
+            "src": "./assets/what-if/menu.png",
+            "alt": {
+              "es": "Menú principal de ¿Y si...? Perú, novela visual de historia alternativa ambientada en la Guerra del Pacífico de 1879.",
+              "en": "Main menu of What If...? Peru, an alternate-history visual novel set in the 1879 War of the Pacific."
+            },
+            "caption": {
+              "es": "Menú principal // v0.1 Prototipo",
+              "en": "Main menu // v0.1 Prototype"
+            }
+          },
+          {
+            "src": "./assets/what-if/grau.png",
+            "alt": {
+              "es": "Miguel Grau frente a la bahía de Iquique, con la Esmeralda hundiéndose y el monitor Huáscar en primer plano.",
+              "en": "Miguel Grau off the bay of Iquique, with the Esmeralda sinking and the monitor Huáscar in the foreground."
+            },
+            "caption": {
+              "es": "Miguel Grau // combate naval de Iquique",
+              "en": "Miguel Grau // naval battle of Iquique"
+            }
+          },
+          {
+            "src": "./assets/what-if/daza.png",
+            "alt": {
+              "es": "Hilarión Daza en el puerto de Antofagasta en febrero de 1879, entre sacos de salitre y barcos.",
+              "en": "Hilarión Daza at the port of Antofagasta in February 1879, among nitrate sacks and ships."
+            },
+            "caption": {
+              "es": "Hilarión Daza // febrero de 1879",
+              "en": "Hilarión Daza // February 1879"
+            }
+          },
+          {
+            "src": "./assets/what-if/pinto.png",
+            "alt": {
+              "es": "Aníbal Pinto en el puerto, durante la mediación de José Antonio de Lavalle en marzo de 1879.",
+              "en": "Aníbal Pinto at the port during José Antonio de Lavalle's mediation in March 1879."
+            },
+            "caption": {
+              "es": "Aníbal Pinto // marzo de 1879",
+              "en": "Aníbal Pinto // March 1879"
+            }
+          },
+          {
+            "src": "./assets/what-if/decisiones.png",
+            "alt": {
+              "es": "Pantalla de decisión con tres opciones sobre el embargo en Antofagasta, el salitre y los telégrafos.",
+              "en": "Decision screen with three options about the Antofagasta embargo, nitrate and the telegraphs."
+            },
+            "caption": {
+              "es": "Decisiones // tres caminos posibles",
+              "en": "Decisions // three possible paths"
+            }
+          }
+        ]
+      },
+      "sheet": {
+        "eyebrow": {
+          "es": "PROTOTIPO v0.1 // GUERRA DEL PACÍFICO · 1879",
+          "en": "PROTOTYPE v0.1 // WAR OF THE PACIFIC · 1879"
+        },
+        "overview": {
+          "es": "¿Y si...? Perú es una novela visual de historia alternativa que reconstruye momentos decisivos de la historia peruana y abre la puerta a lo que pudo haber sido. El primer arco se sitúa en 1879, en los meses previos y durante la Guerra del Pacífico: el puerto de Antofagasta, la mediación de José Antonio de Lavalle, el Tratado Secreto de 1873, el combate naval de Iquique. El jugador conversa con personajes históricos como Miguel Grau, Hilarión Daza y Aníbal Pinto, y elige entre varias respuestas posibles. Cada decisión reescribe el rumbo de la campaña y muestra las consecuencias de una historia que no ocurrió.",
+          "en": "What If...? Peru is an alternate-history visual novel that revisits decisive moments in Peruvian history and opens the door to what might have been. The first arc takes place in 1879, in the months before and during the War of the Pacific: the port of Antofagasta, José Antonio de Lavalle's mediation, the Secret Treaty of 1873, the naval battle of Iquique. The player talks to historical figures such as Miguel Grau, Hilarión Daza and Aníbal Pinto, and chooses between several possible replies. Every decision rewrites the course of the campaign and shows the consequences of a history that never happened."
+        },
+        "facts": [
+          {
+            "label": {
+              "es": "Género",
+              "en": "Genre"
+            },
+            "value": {
+              "es": "Novela visual de historia alternativa",
+              "en": "Alternate-history visual novel"
+            }
+          },
+          {
+            "label": {
+              "es": "Época",
+              "en": "Period"
+            },
+            "value": {
+              "es": "Guerra del Pacífico, 1879",
+              "en": "War of the Pacific, 1879"
+            }
+          },
+          {
+            "label": {
+              "es": "Formato",
+              "en": "Format"
+            },
+            "value": {
+              "es": "Decisiones ramificadas",
+              "en": "Branching decisions"
+            }
+          },
+          {
+            "label": {
+              "es": "Plataforma",
+              "en": "Platform"
+            },
+            "value": {
+              "es": "PC",
+              "en": "PC"
+            }
+          },
+          {
+            "label": {
+              "es": "Idioma",
+              "en": "Language"
+            },
+            "value": {
+              "es": "Español",
+              "en": "Spanish"
+            }
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Prototipo v0.1",
+              "en": "Prototype v0.1"
+            }
+          }
+        ],
+        "features": [
+          {
+            "title": {
+              "es": "Decisiones con consecuencias",
+              "en": "Decisions with consequences"
+            },
+            "text": {
+              "es": "Cada escena plantea varias respuestas posibles. La elección cambia el relato, el rumbo de la campaña y la relación con los personajes.",
+              "en": "Each scene offers several possible replies. The choice changes the story, the course of the campaign and the relationship with the characters."
+            }
+          },
+          {
+            "title": {
+              "es": "Personajes históricos",
+              "en": "Historical figures"
+            },
+            "text": {
+              "es": "Miguel Grau, Hilarión Daza y Aníbal Pinto aparecen con su contexto y sus tensiones políticas, no como simples cameos.",
+              "en": "Miguel Grau, Hilarión Daza and Aníbal Pinto appear with their context and political tensions, not as simple cameos."
+            }
+          },
+          {
+            "title": {
+              "es": "Contexto documentado",
+              "en": "Documented context"
+            },
+            "text": {
+              "es": "Las escenas parten de hechos y documentos reales —el Tratado Secreto de 1873, la mediación de Lavalle, el embargo en Antofagasta— antes de desviarse hacia la ficción.",
+              "en": "Scenes start from real events and documents —the Secret Treaty of 1873, Lavalle's mediation, the Antofagasta embargo— before branching into fiction."
+            }
+          },
+          {
+            "title": {
+              "es": "Campaña por arcos",
+              "en": "Campaign arcs"
+            },
+            "text": {
+              "es": "El menú permite continuar una partida o iniciar campaña. El primer arco es la Guerra del Pacífico; la estructura queda abierta a otros momentos de la historia peruana.",
+              "en": "The menu lets you continue a save or start a campaign. The first arc is the War of the Pacific; the structure is open to other moments in Peruvian history."
+            }
+          }
+        ],
+        "tech": [
+          {
+            "label": {
+              "es": "Formato",
+              "en": "Format"
+            },
+            "value": {
+              "es": "Novela visual 2D",
+              "en": "2D visual novel"
+            }
+          },
+          {
+            "label": {
+              "es": "Narrativa",
+              "en": "Narrative"
+            },
+            "value": {
+              "es": "Diálogos y decisiones ramificadas",
+              "en": "Dialogue and branching decisions"
+            }
+          },
+          {
+            "label": {
+              "es": "Interfaz",
+              "en": "Interface"
+            },
+            "value": {
+              "es": "Menú, campaña, opciones y guardado",
+              "en": "Menu, campaign, options and save"
+            }
+          },
+          {
+            "label": {
+              "es": "Arte",
+              "en": "Art"
+            },
+            "value": {
+              "es": "Ilustración histórica y retratos",
+              "en": "Historical illustration and portraits"
+            }
+          },
+          {
+            "label": {
+              "es": "Idioma",
+              "en": "Language"
+            },
+            "value": {
+              "es": "Español",
+              "en": "Spanish"
+            }
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Prototipo v0.1",
+              "en": "Prototype v0.1"
+            }
+          }
+        ],
+        "note": {
+          "es": "Prototipo en desarrollo. Los hechos históricos se presentan como punto de partida para la ficción y las capturas pertenecen a la versión v0.1.",
+          "en": "Prototype in development. Historical events are presented as a starting point for fiction, and screenshots come from version v0.1."
+        }
+      },
+      "specs": [
+        "NOVELA VISUAL",
+        "HISTORIA",
+        "DECISIONES"
+      ],
+      "link": {
+        "url": "",
+        "label": {
+          "es": "Ver ficha",
+          "en": "View sheet"
+        }
+      },
+      "details": {
+        "es": {
+          "challenge": "Convertir hechos históricos documentados en una experiencia jugable sin traicionar el contexto ni reducir a los personajes a simples fichas.",
+          "solution": "Escenas de diálogo con contexto histórico verificable, tres opciones por decisión y consecuencias visibles en el relato. La interfaz de novela visual mantiene el foco en el texto y en los retratos.",
+          "metrics": "Prototipo jugable v0.1 con menú, campaña, sistema de decisiones y primer arco ambientado en 1879."
+        },
+        "en": {
+          "challenge": "Turn documented historical events into a playable experience without betraying the context or reducing the figures to simple cards.",
+          "solution": "Dialogue scenes with verifiable historical context, three options per decision and consequences visible in the story. The visual-novel interface keeps the focus on text and portraits.",
+          "metrics": "Playable v0.1 prototype with menu, campaign, decision system and a first arc set in 1879."
+        }
+      },
+      "page": "./juegos/what-if.html"
+    },
+    {
       "id": "sim1",
       "category": "simulaciones",
       "layout": "standard",

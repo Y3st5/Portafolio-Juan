@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="¿Y si...? Perú: novela visual de historia alternativa que revive la Guerra del Pacífico y explora qué habría pasado si el Perú hubiera tomado otras decisiones.">
+<meta name="theme-color" content="#0b1119">
+<title>¿Y si...? Perú · Y3st</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juego.css">
+<style>
+  /* ============================================================
+     ¿Y SI...? PERÚ — FICHA AMBIENTADA
+     Archivo histórico · oro, tinta y azul marino
+     ============================================================ */
+  :root {
+    --wi-gold: #c9a24a;
+    --wi-gold-soft: #f0dca8;
+    --wi-gold-deep: #8c6c25;
+    --wi-ink: #ece5d6;
+    --wi-dim: #a89e88;
+    --wi-line: rgba(201, 162, 74, .32);
+    --wi-panel: rgba(20, 26, 35, .78);
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% -8%, rgba(201, 162, 74, .16), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 8% 30%, rgba(48, 66, 86, .5), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 96% 66%, rgba(66, 50, 24, .38), transparent 70%),
+      #0b1119;
+    color: var(--wi-ink);
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.16rem;
+    line-height: 1.66;
+  }
+
+  /* Textura de papel viejo y viñeta. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      repeating-linear-gradient(92deg, rgba(255, 255, 255, .012) 0 2px, transparent 2px 5px),
+      radial-gradient(ellipse at center, transparent 52%, rgba(4, 7, 11, .72) 100%);
+  }
+
+  main { position: relative; z-index: 1; max-width: 64rem; }
+
+  nav { border-bottom-color: var(--wi-line); }
+  nav a { text-decoration: none; letter-spacing: .14em; text-transform: uppercase; font-size: .88rem; color: var(--wi-gold); }
+  nav a:hover { color: var(--wi-gold-soft); }
+
+  a, small, dt { color: var(--wi-gold); }
+
+  .wi-kicker {
+    margin: 0 0 .7rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .76rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+
+  .wi-header {
+    text-align: center;
+    margin: clamp(2.2rem, 6vw, 4.6rem) 0 2.2rem;
+  }
+
+  h1 {
+    margin: .1rem 0 .9rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.5rem, 7.6vw, 5.6rem);
+    line-height: 1.02;
+    letter-spacing: .02em;
+    color: var(--wi-ink);
+    text-shadow: 0 18px 46px rgba(0, 0, 0, .72);
+  }
+  h1 em {
+    display: block;
+    margin-top: .1rem;
+    font-style: normal;
+    color: var(--wi-gold);
+    letter-spacing: .16em;
+    text-shadow: 0 0 34px rgba(201, 162, 74, .32), 0 16px 40px rgba(0, 0, 0, .7);
+  }
+
+  .wi-sub {
+    display: block;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(.88rem, 2.1vw, 1.12rem);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+
+  /* Doble filete de archivo. */
+  .wi-header::after {
+    content: "";
+    display: block;
+    width: min(18rem, 62%);
+    height: .55rem;
+    margin: 1.6rem auto 0;
+    border-top: 1px solid var(--wi-line);
+    border-bottom: 1px solid var(--wi-line);
+    opacity: .9;
+  }
+
+  .wi-lede {
+    margin: 0 auto;
+    max-width: 58ch;
+    color: #d8d0be;
+    font-size: clamp(1.08rem, 2vw, 1.3rem);
+  }
+
+  .wi-tag {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: .5rem 1.05rem;
+    border: 1px solid var(--wi-line);
+    border-radius: .15rem;
+    background: rgba(30, 34, 32, .6);
+    color: var(--wi-gold-soft);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  /* Portada del disco y pantalla del menú. */
+  .wi-hero {
+    display: grid;
+    grid-template-columns: minmax(min(100%, 18rem), 22rem) minmax(min(100%, 18rem), 1fr);
+    gap: 2rem;
+    align-items: center;
+    margin: 0 0 2.8rem;
+  }
+  @media (max-width: 760px) {
+    .wi-hero { grid-template-columns: 1fr; }
+  }
+
+  .wi-cover { margin: 0; text-align: center; }
+  .wi-disc {
+    filter: drop-shadow(0 26px 54px rgba(0, 0, 0, .78)) saturate(1.05);
+  }
+  .wi-disc img { display: block; width: 100%; height: auto; }
+
+  .wi-screen {
+    margin: 0;
+    padding: .55rem;
+    border: 1px solid var(--wi-line);
+    border-radius: .2rem;
+    background: linear-gradient(160deg, rgba(40, 44, 46, .7), rgba(9, 13, 19, .95));
+    box-shadow: 0 34px 80px -44px rgba(0, 0, 0, .9), inset 0 0 70px rgba(0, 0, 0, .6);
+  }
+  .wi-screen img {
+    border-radius: .1rem;
+    border: 1px solid rgba(201, 162, 74, .18);
+  }
+  .wi-screen figcaption,
+  .wi-cover figcaption {
+    padding: .7rem .4rem .2rem;
+    text-align: center;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+
+  /* Galería. */
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.2rem;
+  }
+  .gallery figure {
+    background: var(--wi-panel);
+    border: 1px solid var(--wi-line);
+    border-radius: .2rem;
+    padding: .5rem;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, .55), 0 16px 40px rgba(0, 0, 0, .45);
+  }
+  .gallery img {
+    height: auto;
+    border-radius: .1rem;
+    border: 1px solid rgba(201, 162, 74, .16);
+  }
+  .gallery figcaption {
+    padding: .7rem .4rem .25rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+
+  section, dl {
+    border-top-color: var(--wi-line);
+    margin-top: 2.8rem;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(1.24rem, 2.8vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--wi-gold-soft);
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+  }
+  h2::before { content: ""; width: 1.5rem; height: 1px; background: var(--wi-gold); flex: none; }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--wi-line), transparent); }
+
+  p, dd { color: #cfc8b8; max-width: 72ch; }
+
+  /* Cronología. */
+  .wi-timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0;
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--wi-line);
+  }
+  .wi-moment {
+    position: relative;
+    padding: 1.35rem 1.1rem 1.1rem;
+    border-right: 1px solid rgba(201, 162, 74, .14);
+  }
+  .wi-moment:last-child { border-right: 0; }
+  .wi-moment::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 1.1rem;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--wi-gold);
+    box-shadow: 0 0 0 3px rgba(11, 17, 25, 1), 0 0 16px rgba(201, 162, 74, .7);
+  }
+  .wi-moment time {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wi-gold);
+  }
+  .wi-moment strong {
+    display: block;
+    margin-bottom: .25rem;
+    font-weight: 500;
+    color: #f2ecdd;
+  }
+  .wi-moment p { margin: 0; font-size: .98rem; color: var(--wi-dim); }
+
+  /* Ficha del juego. */
+  .wi-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1px;
+    background: var(--wi-line);
+    border: 1px solid var(--wi-line);
+    border-radius: .2rem;
+    overflow: hidden;
+  }
+  .wi-facts > div { background: #101620; padding: .95rem 1.05rem; }
+  .wi-facts dt {
+    margin: 0 0 .15rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+  .wi-facts dd { margin: 0; color: #f6f1e4; }
+
+  /* Decisiones: eco de la pantalla del juego. */
+  .wi-choices {
+    display: grid;
+    gap: .85rem;
+    margin-top: 1.2rem;
+    padding: 1.3rem;
+    border: 1px solid var(--wi-line);
+    border-radius: .2rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201, 162, 74, .12), transparent 60%),
+      rgba(9, 13, 19, .72);
+  }
+  .wi-choice {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    align-items: start;
+    gap: .9rem;
+    padding: .85rem 1rem;
+    border: 1px solid rgba(201, 162, 74, .34);
+    border-radius: .15rem;
+    background: rgba(18, 24, 33, .9);
+    transition: border-color .22s ease, background .22s ease, transform .22s ease;
+  }
+  .wi-choice:hover { border-color: var(--wi-gold); background: rgba(32, 38, 44, .95); transform: translateX(3px); }
+  .wi-choice-num {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .9rem;
+    letter-spacing: .1em;
+    color: var(--wi-gold);
+    padding-top: .15rem;
+  }
+  .wi-choice p { margin: 0; color: #e4dcc9; }
+  .wi-choices figcaption {
+    padding: .35rem 0 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+
+  /* Sistemas clave. */
+  .wi-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .wi-feature {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgba(201, 162, 74, .18);
+    border-left: 2px solid var(--wi-gold);
+    background: linear-gradient(100deg, rgba(34, 40, 42, .6), rgba(12, 16, 22, .35));
+  }
+  .wi-feature h3 {
+    margin: 0 0 .4rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .98rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--wi-gold-soft);
+  }
+  .wi-feature p { margin: 0; font-size: .98rem; }
+
+  /* Ficha técnica. */
+  .wi-tech { display: grid; gap: .5rem; }
+  .wi-tech > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, .38fr) 1fr;
+    gap: 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px dashed rgba(201, 162, 74, .16);
+  }
+  .wi-tech dt {
+    margin: 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--wi-dim);
+  }
+  .wi-tech dd { margin: 0; }
+
+  .wi-deep { display: grid; gap: 1rem; margin-top: 2.8rem; }
+  .wi-deep > div {
+    padding: 1rem 1.15rem;
+    border-left: 2px solid rgba(201, 162, 74, .55);
+    background: linear-gradient(90deg, rgba(48, 44, 32, .5), transparent 80%);
+  }
+  .wi-deep strong {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--wi-gold);
+  }
+  .wi-deep p { margin: 0; }
+
+  .wi-note {
+    margin-top: 2.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--wi-line);
+    border-radius: .15rem;
+    color: var(--wi-dim);
+    font-size: .96rem;
+  }
+
+  .wi-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 2.2rem;
+    padding: .7rem 1.35rem;
+    border: 1px solid var(--wi-line);
+    border-radius: .15rem;
+    background: rgba(30, 34, 32, .65);
+    color: var(--wi-gold-soft);
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .wi-back:hover { background: rgba(56, 50, 30, .8); border-color: var(--wi-gold); }
+
+  @media (max-width: 520px) {
+    h1 { font-size: clamp(2rem, 10.5vw, 2.9rem); }
+    .wi-sub { font-size: .8rem; letter-spacing: .18em; }
+    .wi-tech > div { grid-template-columns: 1fr; gap: .15rem; }
+    .wi-choice { grid-template-columns: 1.7rem 1fr; gap: .6rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wi-choice { transition: none; }
+  }
+</style>
+<script defer src="idioma.js"></script>
+</head>
+<body style="--accent:#c9a24a">
+<main>
+  <nav><a href="../index.html#proyectos">Y3st / <span data-en="Projects">Proyectos</span></a></nav>
+
+  <header class="wi-header">
+    <p class="wi-kicker" data-en="Prototype v0.1 // War of the Pacific · 1879">Prototipo v0.1 // Guerra del Pacífico · 1879</p>
+    <h1>¿Y si...? <em>PERÚ</em></h1>
+    <span class="wi-sub" data-en="A visual novel of alternate history">Una novela visual de historia alternativa</span>
+    <p class="wi-lede" data-en="Relive the War of the Pacific and discover what might have happened if Peru had made different decisions.">Revive la Guerra del Pacífico y descubre qué habría pasado si el Perú hubiera tomado otras decisiones.</p>
+    <span class="wi-tag" data-en="Branching decisions · historical figures · 1879">Decisiones ramificadas · personajes históricos · 1879</span>
+  </header>
+
+  <div class="wi-hero">
+    <figure class="wi-cover">
+      <div class="wi-disc">
+        <img src="../assets/what-if/cover.png" alt="Disco de ¿Y si...? Perú con Miguel Grau, Hilarión Daza, Aníbal Pinto y el monitor Huáscar frente a la costa." width="1254" height="1254" loading="eager" decoding="async">
+      </div>
+      <figcaption data-en="Official disc cover">Portada del disco</figcaption>
+    </figure>
+
+    <figure class="wi-screen">
+      <img src="../assets/what-if/menu.png" alt="Menú principal de ¿Y si...? Perú con las opciones Continuar, Iniciar Campaña, Opciones y Salir sobre fondo oscuro con marco dorado." width="933" height="541" loading="eager" decoding="async">
+      <figcaption data-en="Main menu // v0.1 prototype">Menú principal // prototipo v0.1</figcaption>
+    </figure>
+  </div>
+
+  <div class="gallery">
+    <figure>
+      <img src="../assets/what-if/grau.png" alt="Miguel Grau frente a la bahía de Iquique, con la Esmeralda hundiéndose y el monitor Huáscar en primer plano." width="1532" height="875" loading="lazy" decoding="async">
+      <figcaption><span data-en="Miguel Grau // naval battle of Iquique">Miguel Grau // combate naval de Iquique</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/what-if/daza.png" alt="Hilarión Daza en el puerto de Antofagasta en febrero de 1879, entre sacos de salitre y barcos." width="1534" height="879" loading="lazy" decoding="async">
+      <figcaption><span data-en="Hilarión Daza // February 1879">Hilarión Daza // febrero de 1879</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/what-if/pinto.png" alt="Aníbal Pinto en el puerto durante la mediación de José Antonio de Lavalle en marzo de 1879." width="971" height="547" loading="lazy" decoding="async">
+      <figcaption><span data-en="Aníbal Pinto // March 1879">Aníbal Pinto // marzo de 1879</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/what-if/decisiones.png" alt="Pantalla de decisión con tres opciones sobre el embargo en Antofagasta, el salitre y los telégrafos." width="924" height="532" loading="lazy" decoding="async">
+      <figcaption><span data-en="Decisions // three possible paths">Decisiones // tres caminos posibles</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2 data-en="Overview">Descripción general</h2>
+    <p data-en="What If...? Peru is an alternate-history visual novel that revisits decisive moments in Peruvian history and opens the door to what might have been. The first arc takes place in 1879, in the months before and during the War of the Pacific: the port of Antofagasta, José Antonio de Lavalle's mediation, the Secret Treaty of 1873, the naval battle of Iquique. The player talks to historical figures such as Miguel Grau, Hilarión Daza and Aníbal Pinto, and chooses between several possible replies. Every decision rewrites the course of the campaign and shows the consequences of a history that never happened.">¿Y si...? Perú es una novela visual de historia alternativa que reconstruye momentos decisivos de la historia peruana y abre la puerta a lo que pudo haber sido. El primer arco se sitúa en 1879, en los meses previos y durante la Guerra del Pacífico: el puerto de Antofagasta, la mediación de José Antonio de Lavalle, el Tratado Secreto de 1873, el combate naval de Iquique. El jugador conversa con personajes históricos como Miguel Grau, Hilarión Daza y Aníbal Pinto, y elige entre varias respuestas posibles. Cada decisión reescribe el rumbo de la campaña y muestra las consecuencias de una historia que no ocurrió.</p>
+  </section>
+
+  <section>
+    <h2 data-en="The arc of 1879">El arco de 1879</h2>
+    <div class="wi-timeline">
+      <article class="wi-moment">
+        <time>Febrero 1879</time>
+        <strong data-en="Antofagasta">Antofagasta</strong>
+        <p data-en="The port, the nitrate and the first ultimatum. Daza has to decide how far to push before the conflict becomes inevitable.">El puerto, el salitre y el primer ultimátum. Daza debe decidir hasta dónde empujar antes de que el conflicto sea inevitable.</p>
+      </article>
+      <article class="wi-moment">
+        <time>Marzo 1879</time>
+        <strong data-en="Lavalle's mediation">La mediación de Lavalle</strong>
+        <p data-en="José Antonio de Lavalle negotiates in Lima while the Secret Treaty of 1873 defines who is bound to whom.">José Antonio de Lavalle negocia en Lima mientras el Tratado Secreto de 1873 define quién está obligado con quién.</p>
+      </article>
+      <article class="wi-moment">
+        <time>21 mayo 1879</time>
+        <strong data-en="Iquique">Iquique</strong>
+        <p data-en="Grau and the Huáscar face the Esmeralda. The outcome is known — what changes is the road that led there.">Grau y el Huáscar enfrentan a la Esmeralda. El desenlace es conocido; lo que cambia es el camino que llevó hasta ahí.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Game facts">Ficha del juego</h2>
+    <dl class="wi-facts">
+      <div><dt data-en="Genre">Género</dt><dd data-en="Alternate-history visual novel">Novela visual de historia alternativa</dd></div>
+      <div><dt data-en="Period">Época</dt><dd data-en="War of the Pacific, 1879">Guerra del Pacífico, 1879</dd></div>
+      <div><dt data-en="Format">Formato</dt><dd data-en="Branching decisions">Decisiones ramificadas</dd></div>
+      <div><dt data-en="Platform">Plataforma</dt><dd>PC</dd></div>
+      <div><dt data-en="Language">Idioma</dt><dd data-en="Spanish">Español</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="Prototype v0.1">Prototipo v0.1</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="A decision, three paths">Una decisión, tres caminos</h2>
+    <p data-en="This is the shape of every scene: a documented situation and several readings of what to do next. None of them is the safe one.">Esta es la forma de cada escena: una situación documentada y varias lecturas de qué hacer a continuación. Ninguna es la segura.</p>
+    <figure class="wi-choices">
+      <div class="wi-choice">
+        <span class="wi-choice-num" aria-hidden="true">01</span>
+        <p data-en="Suspend the Antofagasta embargo and accept an international arbitration commission before mobilising troops.">Suspender el embargo en Antofagasta y aceptar una comisión internacional de arbitraje antes de movilizar tropas.</p>
+      </div>
+      <div class="wi-choice">
+        <span class="wi-choice-num" aria-hidden="true">02</span>
+        <p data-en="Hold the claim over the nitrate and demand that Lima enforce the Secret Treaty of 1873 immediately.">Mantener la reivindicación sobre el salitre y exigir a Lima cumplir de inmediato el Tratado Secreto de 1873.</p>
+      </div>
+      <div class="wi-choice">
+        <span class="wi-choice-num" aria-hidden="true">03</span>
+        <p data-en="Order the immediate destruction of the telegraphs and nitrate piers without coordinating with Lima first.">Ordenar la destrucción inmediata de los telégrafos y muelles salitreros sin coordinar previamente con Lima.</p>
+      </div>
+      <figcaption data-en="Decision screen // Antofagasta">Pantalla de decisión // Antofagasta</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-en="Key systems">Sistemas clave</h2>
+    <div class="wi-features">
+      <article class="wi-feature">
+        <h3 data-en="Decisions with consequences">Decisiones con consecuencias</h3>
+        <p data-en="Each scene offers several possible replies. The choice changes the story, the course of the campaign and the relationship with the characters.">Cada escena plantea varias respuestas posibles. La elección cambia el relato, el rumbo de la campaña y la relación con los personajes.</p>
+      </article>
+      <article class="wi-feature">
+        <h3 data-en="Historical figures">Personajes históricos</h3>
+        <p data-en="Miguel Grau, Hilarión Daza and Aníbal Pinto appear with their context and political tensions, not as simple cameos.">Miguel Grau, Hilarión Daza y Aníbal Pinto aparecen con su contexto y sus tensiones políticas, no como simples cameos.</p>
+      </article>
+      <article class="wi-feature">
+        <h3 data-en="Documented context">Contexto documentado</h3>
+        <p data-en="Scenes start from real events and documents —the Secret Treaty of 1873, Lavalle's mediation, the Antofagasta embargo— before branching into fiction.">Las escenas parten de hechos y documentos reales —el Tratado Secreto de 1873, la mediación de Lavalle, el embargo en Antofagasta— antes de desviarse hacia la ficción.</p>
+      </article>
+      <article class="wi-feature">
+        <h3 data-en="Campaign arcs">Campaña por arcos</h3>
+        <p data-en="The menu lets you continue a save or start a campaign. The first arc is the War of the Pacific; the structure stays open to other moments in Peruvian history.">El menú permite continuar una partida o iniciar campaña. El primer arco es la Guerra del Pacífico; la estructura queda abierta a otros momentos de la historia peruana.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Tech sheet">Ficha técnica</h2>
+    <dl class="wi-tech">
+      <div><dt data-en="Format">Formato</dt><dd data-en="2D visual novel">Novela visual 2D</dd></div>
+      <div><dt data-en="Narrative">Narrativa</dt><dd data-en="Dialogue and branching decisions">Diálogos y decisiones ramificadas</dd></div>
+      <div><dt data-en="Interface">Interfaz</dt><dd data-en="Menu, campaign, options and save">Menú, campaña, opciones y guardado</dd></div>
+      <div><dt data-en="Art">Arte</dt><dd data-en="Historical illustration and portraits">Ilustración histórica y retratos</dd></div>
+      <div><dt data-en="Language">Idioma</dt><dd data-en="Spanish">Español</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="Prototype v0.1">Prototipo v0.1</dd></div>
+    </dl>
+  </section>
+
+  <section class="wi-deep">
+    <h2 data-en="Behind the prototype">Detrás del prototipo</h2>
+    <div>
+      <strong data-en="The challenge">El reto</strong>
+      <p data-en="Turn documented historical events into a playable experience without betraying the context or reducing the figures to simple cards.">Convertir hechos históricos documentados en una experiencia jugable sin traicionar el contexto ni reducir a los personajes a simples fichas.</p>
+    </div>
+    <div>
+      <strong data-en="Implementation">Implementación</strong>
+      <p data-en="Dialogue scenes with verifiable historical context, three options per decision and consequences visible in the story. The visual-novel interface keeps the focus on text and portraits.">Escenas de diálogo con contexto histórico verificable, tres opciones por decisión y consecuencias visibles en el relato. La interfaz de novela visual mantiene el foco en el texto y en los retratos.</p>
+    </div>
+    <div>
+      <strong data-en="Current build">Estado actual</strong>
+      <p data-en="Playable v0.1 prototype with menu, campaign, decision system and a first arc set in 1879.">Prototipo jugable v0.1 con menú, campaña, sistema de decisiones y primer arco ambientado en 1879.</p>
+    </div>
+  </section>
+
+  <p class="wi-note" data-en="Prototype in development. Historical events are presented as a starting point for fiction, and screenshots come from version v0.1.">Prototipo en desarrollo. Los hechos históricos se presentan como punto de partida para la ficción y las capturas pertenecen a la versión v0.1.</p>
+
+  <a class="wi-back" href="../index.html#proyectos">← <span data-en="Back to projects">Volver a proyectos</span></a>
+</main>
+</body>
+</html>

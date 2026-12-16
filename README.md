@@ -76,18 +76,18 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
 - `id`: identificador único, sin espacios. Se usa para abrir la ficha técnica.
 - `category`: uno de los `id` del array `categories`.
 - `layout`: `featured` (tarjeta grande), `standard` (tarjeta normal) o `wide` (fila completa).
-- `visual`: `sweetdream`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
+- `visual`: `sweetdream`, `gremios`, `whatif`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
 - `mediaCode` y `engine`: etiquetas cortas que aparecen sobre la portada.
 - `tech`: texto técnico de la tarjeta y de la ficha. Acepta un string o un objeto `{ "es": "...", "en": "..." }`.
 - `tags`, `preview`, `title`, `description`: textos bilingües. También aceptan un string si es igual en ambos idiomas.
 - `specs`: etiquetas cortas de la tarjeta.
 - `link.url`: URL opcional. Si está vacía, el enlace no se muestra. Si se rellena, se abre en una pestaña nueva.
 - `details`: contenido de la ficha técnica en español e inglés.
-- `page`: página propia del proyecto (por ejemplo `./juegos/sweet-dream.html`). Si existe, la tarjeta enlaza a ella en lugar de abrir el modal.
+- `page`: página propia del proyecto (por ejemplo `./juegos/sweet-dream.html` o `./juegos/duelo-de-gremios.html`). Si existe, la tarjeta enlaza a ella en lugar de abrir el modal.
 
 ### Ficha con capturas
 
-Los proyectos que incluyen `media` abren una ficha ampliada con galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`sweet-dream`](./projects.json) es el ejemplo completo; su material vive en `assets/sweet-dream/`.
+Los proyectos que incluyen `media` abren una ficha ampliada con galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`sweet-dream`](./projects.json), [`duelo-de-gremios`](./projects.json) y [`what-if`](./projects.json) son los ejemplos completos; su material vive en `assets/sweet-dream/`, `assets/duelo-de-gremios/` y `assets/what-if/`.
 
 ```json
 "media": {
@@ -130,7 +130,7 @@ Los proyectos que incluyen `media` abren una ficha ampliada con galería, descri
 
 ### Arte de la tarjeta
 
-Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
+Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-gremios`, `art-whatif`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
 
 ## Sweet Dream
 
@@ -144,6 +144,35 @@ Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en 
 | `factory.png` | Bloque de exploración en Unity |
 
 La carpeta original `juegos/Sweet Dream/` se conserva como material fuente.
+
+## Duelo de Gremios
+
+`juegos/duelo-de-gremios.html` es la ficha de *Duelo de Gremios*, un juego de duelos por turnos con estética de arena de fantasía. Usa `juegos/juego.css` como base y añade su propio CSS: oro y violeta, luna, tipografía Cinzel y marcos ornamentados. Sus capturas están en `assets/duelo-de-gremios/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `cover.png` | Portada del CD en la ficha y en el reel del hero |
+| `menu.png` | Menú principal, portada de la tarjeta y galería |
+| `duelos.png` | Captura de duelos activos y rival de práctica |
+| `luchadores.png` | Selección de Guerrero, Maga y Asesino |
+| `combate.png` | Arena de combate por turnos y marcador |
+
+La carpeta original `juegos/DueloDeGregios/` se conserva como material fuente.
+
+## ¿Y si...? Perú
+
+`juegos/what-if.html` es la ficha de *¿Y si...? Perú*, una novela visual de historia alternativa ambientada en la Guerra del Pacífico de 1879. Usa `juegos/juego.css` como base y añade su propio CSS: azul marino, oro de archivo, tipografía Cinzel y EB Garamond, cronología del arco de 1879 y una sección que reproduce la pantalla de decisiones. Sus capturas están en `assets/what-if/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `cover.png` | Portada del disco en la ficha y en el reel del hero |
+| `menu.png` | Menú principal y cabecera de la ficha |
+| `grau.png` | Miguel Grau y el combate naval de Iquique; portada de la tarjeta |
+| `daza.png` | Hilarión Daza en Antofagasta, febrero de 1879 |
+| `pinto.png` | Aníbal Pinto y la mediación de Lavalle, marzo de 1879 |
+| `decisiones.png` | Pantalla de decisión con tres caminos posibles |
+
+La carpeta original `juegos/What-if/` se conserva como material fuente.
 
 ## Añadir una categoría
 

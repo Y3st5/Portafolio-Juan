@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Duelo de Gremios: juego de duelos por turnos entre gremios rivales. Guerrero, Maga y Asesino se enfrentan al mejor de cinco rondas en una arena de fantasía.">
+<meta name="theme-color" content="#0a0718">
+<title>Duelo de Gremios · Y3st</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juego.css">
+<style>
+  /* ============================================================
+     DUELO DE GREMIOS — FICHA AMBIENTADA
+     Arena de gremios · fantasía · oro y violeta
+     ============================================================ */
+  :root {
+    --gd-gold: #e8c47d;
+    --gd-gold-soft: #f6e4b8;
+    --gd-gold-deep: #b58a3c;
+    --gd-violet: #8f6bff;
+    --gd-ink: #ebe4f8;
+    --gd-dim: #b4a8cd;
+    --gd-line: rgba(232, 196, 125, .3);
+    --gd-panel: rgba(20, 14, 42, .74);
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(circle at 50% -12%, rgba(196, 168, 255, .3), transparent 34%),
+      radial-gradient(circle at 50% 8%, rgba(120, 90, 220, .22), transparent 42%),
+      radial-gradient(ellipse 70% 45% at 12% 46%, rgba(90, 40, 150, .35), transparent 65%),
+      radial-gradient(ellipse 70% 50% at 90% 70%, rgba(60, 24, 110, .4), transparent 65%),
+      #0a0718;
+    color: var(--gd-ink);
+    font-family: "Spectral", Georgia, serif;
+    font-size: 1.14rem;
+    line-height: 1.62;
+  }
+
+  /* Luna y viñeta. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 4%, rgba(240, 236, 255, .14) 0 8rem, transparent 8.2rem),
+      radial-gradient(ellipse at center, transparent 48%, rgba(5, 3, 14, .68) 100%);
+  }
+
+  main { position: relative; z-index: 1; max-width: 64rem; }
+
+  nav { border-bottom-color: var(--gd-line); }
+  nav a { text-decoration: none; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; color: var(--gd-gold); }
+  nav a:hover { color: var(--gd-gold-soft); }
+
+  a, small, dt { color: var(--gd-gold); }
+
+  .gd-kicker {
+    margin: 0 0 .6rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .8rem;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gd-dim);
+    text-align: center;
+  }
+
+  .gd-header {
+    text-align: center;
+    margin: clamp(2.2rem, 6vw, 4.5rem) 0 2rem;
+  }
+
+  h1 {
+    margin: .2rem 0 .7rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 7vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: .03em;
+    color: var(--gd-gold-soft);
+    text-shadow:
+      0 1px 0 #6b4a16,
+      0 0 24px rgba(232, 196, 125, .32),
+      0 14px 40px rgba(0, 0, 0, .75);
+  }
+
+  .gd-sub {
+    display: block;
+    margin-top: .8rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(1rem, 2.4vw, 1.35rem);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gd-violet);
+    text-shadow: 0 0 16px rgba(143, 107, 255, .45);
+  }
+
+  /* Adorno central de la cabecera. */
+  .gd-header::after {
+    content: "◆";
+    display: block;
+    margin: 1.5rem auto 0;
+    width: min(24rem, 70%);
+    color: var(--gd-gold);
+    font-size: .8rem;
+    line-height: 1;
+    background: linear-gradient(90deg, transparent, var(--gd-line) 18%, var(--gd-line) 82%, transparent) center/100% 1px no-repeat;
+  }
+
+  .gd-lede {
+    margin: 0 auto;
+    max-width: 58ch;
+    color: #d6cdea;
+    font-size: clamp(1.06rem, 2vw, 1.28rem);
+  }
+
+  .gd-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .48rem 1rem;
+    border: 1px solid var(--gd-line);
+    border-radius: .25rem;
+    background: rgba(46, 30, 82, .55);
+    color: var(--gd-gold);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .74rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+
+  /* Portada del CD. */
+  .gd-cover {
+    margin: 0 auto 2.6rem;
+    max-width: 380px;
+    text-align: center;
+  }
+  .gd-disc {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .8)) saturate(1.06);
+  }
+  .gd-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.075);
+  }
+  /* Cubre el taladro central del CD. */
+  .gd-disc::after {
+    content: "";
+    position: absolute;
+    inset: 41.5%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f4f1f6 0 10%, #c9c4cf 22%, #918b9c 46%, #e8e3ee 64%, #615b6c 100%);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .42), inset 0 0 10px rgba(0, 0, 0, .6);
+  }
+  .gd-cover figcaption {
+    padding: .8rem .4rem 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gd-dim);
+  }
+
+  /* Galería. */
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.2rem;
+  }
+  .gallery figure {
+    background: var(--gd-panel);
+    border: 1px solid var(--gd-line);
+    border-radius: .5rem;
+    padding: .5rem;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .6), 0 14px 34px rgba(0, 0, 0, .5);
+  }
+  .gallery img {
+    height: auto;
+    border-radius: .3rem;
+    border: 1px solid rgba(232, 196, 125, .18);
+  }
+  .gallery figcaption {
+    padding: .65rem .35rem .2rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gd-dim);
+  }
+
+  section, dl {
+    border-top-color: var(--gd-line);
+    margin-top: 2.6rem;
+  }
+
+  h2 {
+    margin: 0 0 .9rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gd-gold-soft);
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+  }
+  h2::before {
+    content: "◆";
+    color: var(--gd-gold);
+    font-size: .65em;
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gd-line), transparent);
+  }
+
+  p, dd { color: #cfc4e3; max-width: 72ch; }
+
+  /* Ficha del juego. */
+  .gd-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1px;
+    background: var(--gd-line);
+    border: 1px solid var(--gd-line);
+    border-radius: .5rem;
+    overflow: hidden;
+  }
+  .gd-facts > div { background: #100b22; padding: .95rem 1.05rem; }
+  .gd-facts dt {
+    margin: 0 0 .15rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .68rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gd-dim);
+  }
+  .gd-facts dd { margin: 0; color: #f2e9ff; }
+
+  /* Clases: guerrero, maga y asesino. */
+  .gd-classes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+  .gd-class {
+    position: relative;
+    padding: 1.15rem 1.2rem 1.2rem;
+    border: 1px solid var(--gd-line);
+    border-radius: .45rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(143, 107, 255, .18), transparent 62%),
+      var(--gd-panel);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .gd-class:hover { border-color: rgba(232, 196, 125, .62); transform: translateY(-3px); }
+  .gd-class::before,
+  .gd-class::after {
+    content: "";
+    position: absolute;
+    width: .7rem;
+    height: .7rem;
+    border: 1px solid var(--gd-gold);
+    opacity: .6;
+  }
+  .gd-class::before { top: .35rem; left: .35rem; border-right: 0; border-bottom: 0; }
+  .gd-class::after { bottom: .35rem; right: .35rem; border-left: 0; border-top: 0; }
+  .gd-class-glyph {
+    display: block;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--gd-gold);
+    margin-bottom: .5rem;
+  }
+  .gd-class h3 {
+    margin: 0 0 .35rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1.12rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gd-gold-soft);
+  }
+  .gd-class p { margin: 0; font-size: .98rem; color: var(--gd-dim); }
+
+  /* Sistemas clave. */
+  .gd-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .gd-feature {
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgba(232, 196, 125, .18);
+    border-left: 2px solid var(--gd-gold);
+    border-radius: .35rem;
+    background: linear-gradient(100deg, rgba(52, 36, 88, .45), rgba(14, 10, 28, .35));
+  }
+  .gd-feature h3 {
+    margin: 0 0 .4rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gd-gold-soft);
+  }
+  .gd-feature p { margin: 0; font-size: .98rem; }
+
+  /* Ficha técnica. */
+  .gd-tech { display: grid; gap: .5rem; }
+  .gd-tech > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, .4fr) 1fr;
+    gap: 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px dashed rgba(232, 196, 125, .16);
+  }
+  .gd-tech dt {
+    margin: 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gd-dim);
+  }
+  .gd-tech dd { margin: 0; }
+
+  .gd-deep { display: grid; gap: 1rem; }
+  .gd-deep > div {
+    padding: 1rem 1.15rem;
+    border-left: 2px solid var(--gd-violet);
+    background: linear-gradient(90deg, rgba(77, 52, 130, .4), transparent 78%);
+  }
+  .gd-deep strong {
+    display: block;
+    margin-bottom: .3rem;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gd-gold);
+  }
+  .gd-deep p { margin: 0; }
+
+  .gd-note {
+    margin-top: 2.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--gd-line);
+    border-radius: .4rem;
+    color: var(--gd-dim);
+    font-size: .95rem;
+  }
+
+  .gd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 2.2rem;
+    padding: .7rem 1.3rem;
+    border: 1px solid var(--gd-line);
+    border-radius: 2rem;
+    background: rgba(46, 30, 82, .6);
+    color: var(--gd-gold-soft);
+    text-decoration: none;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: .74rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .gd-back:hover { background: rgba(72, 48, 120, .8); border-color: var(--gd-gold); }
+
+  @media (max-width: 520px) {
+    h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+    .gd-sub { font-size: .92rem; letter-spacing: .2em; }
+    .gd-tech > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gd-class { transition: none; }
+  }
+</style>
+<script defer src="idioma.js"></script>
+</head>
+<body style="--accent:#e8c47d">
+<main>
+  <nav><a href="../index.html#proyectos">Y3st / <span data-en="Projects">Proyectos</span></a></nav>
+
+  <header class="gd-header">
+    <p class="gd-kicker">Demo PvP // Mejor de cinco</p>
+    <h1><span data-en="Guild Duel">Duelo de Gremios</span></h1>
+    <span class="gd-sub" data-en="The arena of the three guilds">La arena de los tres gremios</span>
+    <p class="gd-lede" data-en="Turn-based duels between rival guilds. Choose a warrior, a mage or an assassin and fight best-of-five rounds for control of the arena.">Duelos por turnos entre gremios rivales. Elige guerrero, maga o asesino y pelea al mejor de cinco rondas por el control de la arena.</p>
+    <span class="gd-tag" data-en="Demo · practice rival · turn timer">Demo · rival de práctica · turnos con tiempo</span>
+  </header>
+
+  <figure class="gd-cover">
+    <div class="gd-disc">
+      <img src="../assets/duelo-de-gremios/cover.png" alt="Disco de Duelo de Gremios con el logotipo dorado, un guerrero, una maga y un asesino frente a un castillo de fantasía." width="1254" height="1254" loading="eager" decoding="async">
+    </div>
+    <figcaption data-en="Official disc cover">Portada del disco</figcaption>
+  </figure>
+
+  <div class="gallery">
+    <figure>
+      <img src="../assets/duelo-de-gremios/menu.png" alt="Menú principal de Duelo de Gremios con Jugar, Duelos, Tienda y Ajustes." width="989" height="613" loading="lazy" decoding="async">
+      <figcaption><span data-en="Main menu // Play, Duels, Shop, Settings">Menú principal // Jugar, Duelos, Tienda, Ajustes</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/duelo-de-gremios/duelos.png" alt="Pantalla de duelos activos con rivales de práctica y el botón Nuevo duelo." width="989" height="613" loading="lazy" decoding="async">
+      <figcaption><span data-en="Active duels and practice rival">Duelos activos y rival de práctica</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/duelo-de-gremios/luchadores.png" alt="Selección de luchador con Guerrero, Maga y Asesino en una sala de gremio." width="989" height="613" loading="lazy" decoding="async">
+      <figcaption><span data-en="Fighter selection // three classes">Selección de luchador // tres clases</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/duelo-de-gremios/combate.png" alt="Arena de combate por turnos con la Maga frente al Guerrero y el marcador Tú 1 : IA 0." width="989" height="613" loading="lazy" decoding="async">
+      <figcaption><span data-en="Round 1 // Mage vs. Warrior">Ronda 1 // Maga vs. Guerrero</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2 data-en="Overview">Descripción general</h2>
+    <p data-en="Duelo de Gremios is a turn-based duelling game set in a fantasy arena where three guilds fight for control of the castle. Before each match the player picks between Warrior, Mage and Assassin, each with its own visual identity and combat style. Duels are played best-of-five and alternate turns on a timer, so every decision matters: attack, wait or read the opponent's move. The menu gathers Duels, Shop and Settings, and the active duels screen lets you resume matches or start a practice duel against the AI.">Duelo de Gremios es un juego de duelos por turnos ambientado en una arena de fantasía donde tres gremios se disputan el control del castillo. Antes de cada enfrentamiento el jugador elige entre Guerrero, Maga y Asesino, cada uno con una identidad visual y un estilo de combate propio. Los duelos se juegan al mejor de cinco rondas y alternan turnos con un temporizador, de modo que cada decisión pesa: atacar, esperar o leer el movimiento del rival. El menú reúne Duelos, Tienda y Ajustes, y la pantalla de duelos activos permite retomar partidas o crear un duelo de práctica contra la IA.</p>
+  </section>
+
+  <section>
+    <h2 data-en="Game facts">Ficha del juego</h2>
+    <dl class="gd-facts">
+      <div><dt data-en="Genre">Género</dt><dd data-en="Turn-based duels">Duelos por turnos</dd></div>
+      <div><dt data-en="Mode">Modo</dt><dd data-en="1v1 · best of five rounds">1v1 · mejor de cinco rondas</dd></div>
+      <div><dt data-en="Classes">Clases</dt><dd data-en="Warrior, Mage and Assassin">Guerrero, Maga y Asesino</dd></div>
+      <div><dt data-en="Platform">Plataforma</dt><dd>Web</dd></div>
+      <div><dt data-en="Setting">Ambientación</dt><dd data-en="Fantasy guild arena">Arena de gremios de fantasía</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="PvP demo with practice AI">Demo PvP con IA de práctica</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="Choose your fighter">Elige a tu luchador</h2>
+    <div class="gd-classes">
+      <article class="gd-class">
+        <span class="gd-class-glyph" aria-hidden="true">⚔</span>
+        <h3 data-en="Warrior">Guerrero</h3>
+        <p data-en="Front-line pressure: a shield, a blade and the patience to win long rounds.">Presión en primera línea: escudo, espada y la paciencia suficiente para ganar rondas largas.</p>
+      </article>
+      <article class="gd-class">
+        <span class="gd-class-glyph" aria-hidden="true">✦</span>
+        <h3 data-en="Mage">Maga</h3>
+        <p data-en="Arcane burst and control: the class that changes the rhythm of a duel with a single turn.">Estallido arcano y control: la clase que cambia el ritmo de un duelo con un solo turno.</p>
+      </article>
+      <article class="gd-class">
+        <span class="gd-class-glyph" aria-hidden="true">🗡</span>
+        <h3 data-en="Assassin">Asesino</h3>
+        <p data-en="Speed and precision: strike first, vanish and force the rival to guess the next move.">Velocidad y precisión: golpear primero, desaparecer y obligar al rival a adivinar el siguiente movimiento.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Key systems">Sistemas clave</h2>
+    <div class="gd-features">
+      <article class="gd-feature">
+        <h3 data-en="Best of five">Mejor de cinco</h3>
+        <p data-en="Matches are decided over rounds with a visible score, forcing you to adapt your strategy to the current result.">Las partidas se resuelven por rondas con marcador visible, obligando a adaptar la estrategia según el resultado parcial.</p>
+      </article>
+      <article class="gd-feature">
+        <h3 data-en="Timed turns">Turnos con temporizador</h3>
+        <p data-en="The turn indicator and time limit keep the duel moving; if the rival does not respond, the match reflects it on screen.">El indicador de turno y el tiempo límite mantienen el duelo en movimiento; si el rival no responde, la partida lo refleja en pantalla.</p>
+      </article>
+      <article class="gd-feature">
+        <h3 data-en="Active duels">Duelos activos</h3>
+        <p data-en="A list of ongoing matches lets you resume fights or open a practice duel against the AI from the same panel.">Una lista de partidas en curso permite retomar enfrentamientos o abrir un duelo de práctica contra la IA desde el mismo panel.</p>
+      </article>
+      <article class="gd-feature">
+        <h3 data-en="Guild hub">Sede del gremio</h3>
+        <p data-en="Menu, shop and settings share the same hall: banners, torches and the arena gate frame every match.">Menú, tienda y ajustes comparten la misma sala: estandartes, antorchas y la puerta de la arena enmarcan cada partida.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Tech sheet">Ficha técnica</h2>
+    <dl class="gd-tech">
+      <div><dt data-en="Platform">Plataforma</dt><dd>Web</dd></div>
+      <div><dt data-en="Interface">Interfaz</dt><dd data-en="Menu, duels, selection and combat screens">Pantallas de menú, duelos, selección y combate</dd></div>
+      <div><dt data-en="Combat">Combate</dt><dd data-en="Alternating turns · rounds · timer">Turnos alternos · rondas · temporizador</dd></div>
+      <div><dt data-en="Classes">Clases</dt><dd data-en="Warrior · Mage · Assassin">Guerrero · Maga · Asesino</dd></div>
+      <div><dt data-en="Progression">Progresión</dt><dd data-en="Shop and match settings">Tienda y configuración de partida</dd></div>
+      <div><dt data-en="AI">IA</dt><dd data-en="Practice rival">Rival de práctica</dd></div>
+    </dl>
+  </section>
+
+  <section class="gd-deep">
+    <h2 data-en="Behind the prototype">Detrás del prototipo</h2>
+    <div>
+      <strong data-en="The challenge">El reto</strong>
+      <p data-en="Keep a turn-based duel readable with three different classes, a round score and a timer that does not break the pace of the match.">Mantener legible un duelo por turnos con tres clases distintas, marcador por rondas y un temporizador que no corte el ritmo de la partida.</p>
+    </div>
+    <div>
+      <strong data-en="Implementation">Implementación</strong>
+      <p data-en="Separate screens for menu, duels, selection and combat, with a clear hierarchy of match state: round, score, active turn and remaining time. The fighter selection presents all three classes with equal visual weight.">Pantallas separadas para menú, duelos, selección y combate, con una jerarquía clara del estado de la partida: ronda, marcador, turno activo y tiempo restante. La selección de luchador presenta las tres clases con la misma importancia visual.</p>
+    </div>
+    <div>
+      <strong data-en="Current build">Estado actual</strong>
+      <p data-en="Playable demo with fighter selection, practice duels, best-of-five scoring and a complete flow from menu to combat.">Demo jugable con selección de luchador, duelos de práctica, marcador al mejor de cinco y flujo completo desde el menú hasta el combate.</p>
+    </div>
+  </section>
+
+  <p class="gd-note" data-en="Demo in development. Screenshots come from the current build and duel systems may change.">Demo en desarrollo. Las capturas pertenecen a la build actual y los sistemas de duelo pueden cambiar.</p>
+
+  <a class="gd-back" href="../index.html#proyectos">← <span data-en="Back to projects">Volver a proyectos</span></a>
+</main>
+</body>
+</html>
