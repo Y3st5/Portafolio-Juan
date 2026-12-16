@@ -1,113 +1,199 @@
+'use strict';
+
+/* Disc console: uses the same project library and language as the archive. */
 (() => {
-  const reel = document.querySelector('.featured-reel');
-  const cover = reel.querySelector('.disc-art');
-  const surface = reel.querySelector('.reel-swipe');
-  const slides = [
-    {id:'sweet-dream', title:'Sweet Dream', tech:'Unity / Terror', page:'./juegos/sweet-dream.html', key:'sweet', art:'assets/sweet-dream/cover.png'},
-    {id:'duelo-de-gremios', title:'Duelo de Gremios', tech:'Web / Duelos', page:'./juegos/duelo-de-gremios.html', key:'gremios', art:'assets/duelo-de-gremios/cover.png'},
-    {id:'what-if', title:'¿Y si...? Perú', tech:'Novela visual / Historia', page:'./juegos/what-if.html', key:'whatif', art:'assets/what-if/cover.png'},
-    {id:'fast-waiter', title:'Fast Waiter', tech:'Pixel art / Arcade', page:'./juegos/fast-waiter.html', key:'fastwaiter', art:'assets/fast-waiter/cover.png'}
-  ];
-  let index = 0;
-  let drag = null;
-  const disc = reel.querySelector('.game-disc');
-  const stage = reel.querySelector('.reel-screen');
+  const station = document.getElementById('retroStation');
+  const shelf = document.getElementById('discShelf');
+  if (!station || !shelf) return;
+
+  const hero = station.closest('.hero');
+  const $ = id => document.getElementById(id);
+  const screen = $('crtScreen');
+  const drive = $('consoleDrive');
+  const eject = $('consoleEject');
+  const status = $('consoleStatus');
+  const reading = $('crtReading');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let busy = false;
-  let offset = 0;
+  let games = [], current = null, busy = false, mode = 'standby';
+  const buttons = new Map();
+  const color = p => /^#[0-9a-f]{6}$/i.test(p?.disc?.color || '') ? p.disc.color : '#7df9ff';
+  const local = value => localized(value, document.documentElement.lang || 'es');
+  const title = p => local(p.disc.title) || local(p.title);
+  const wait = ms => new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : ms));
 
-  const music = reel.querySelector('audio');
-  const volume = reel.querySelector('.reel-volume');
-  function updateVolume() {
-    if (music && volume) music.volume = volume.valueAsNumber / 100;
-  }
-  if (volume) {
-    updateVolume();
-    volume.addEventListener('input', updateVolume);
-  }
-
-  function playMusic() {
-    if (music && music.paused && music.src) music.play().catch(() => {});
-  }
-  // Retry on a user gesture if the browser blocks audible autoplay.
-  playMusic();
-  document.addEventListener('pointerup', playMusic);
-  document.addEventListener('keydown', playMusic);
-  document.addEventListener('click', playMusic);
-
-  function position(x) {
-    const angle = reduced.matches ? 0 : x / stage.clientWidth * 16;
-    return 'translateX(' + x + 'px) rotate(' + angle + 'deg)';
+  function makeDisc(p) {
+    const disc = document.createElement('span');
+    disc.className = 'library-disc';
+    disc.dataset.cover = p.disc.key || '';
+    disc.style.setProperty('--disc-color', color(p));
+    const fallback = document.createElement('span');
+    fallback.className = 'disc-fallback-title';
+    fallback.textContent = title(p);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.draggable = false;
+    img.addEventListener('error', () => { img.hidden = true; });
+    img.src = safeURL(p.disc.art) || '';
+    disc.append(fallback, img);
+    return disc;
   }
 
-  function move(x) {
-    offset = x;
-    disc.style.transform = position(x);
+  function updateButtons() {
+    buttons.forEach((button, id) => {
+      const p = games.find(game => game.id === id);
+      const selected = current?.id === id;
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-disabled', String(busy));
+      button.classList.toggle('is-inserted', selected);
+      button.querySelector('.disc-label').textContent = title(p);
+      button.querySelector('.disc-fallback-title').textContent = title(p);
+      button.setAttribute('aria-label', t(selected ? 'console.selected' : 'console.select') + ': ' + title(p));
+    });
+    eject.disabled = busy || !current;
+    drive.classList.toggle('is-loaded', !!current);
+    station.setAttribute('aria-busy', String(busy));
   }
 
-  async function glide(from, to, duration, easing) {
-    move(to);
-    if (reduced.matches || from === to) return;
-    const animation = disc.animate([{transform:position(from)}, {transform:position(to)}], {duration, easing});
-    await animation.finished;
-  }
-
-  async function step(direction) {
-    if (busy || drag) return;
-    busy = true;
-    const edge = stage.clientWidth * direction;
-    await glide(offset, -edge, 200, 'ease-in');
-    index = (index + direction + slides.length) % slides.length;
-    const slide = slides[index];
-    disc.dataset.cover = slide.key;
-    cover.src = slide.art;
-    reel.querySelector('.reel-sheet').href = slide.page;
-    reel.querySelector('.disc-name').textContent = slide.title;
-    reel.querySelector('small').textContent = slide.tech;
-    reel.querySelector('.reel-title').textContent = slide.title;
-    if (music) {
-      if (slide.music) music.src = slide.music;
-      else music.removeAttribute('src');
-    }
-    playMusic();
-    await glide(edge, 0, 340, 'cubic-bezier(.16,.76,.24,1)');
-    busy = false;
-  }
-
-  for (const button of reel.querySelectorAll('[data-step]')) {
-    button.onclick = () => step(Number(button.dataset.step));
-  }
-
-  surface.onpointerdown = event => {
-    if (busy || !event.isPrimary || event.button !== 0) return;
-    drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
-    surface.setPointerCapture(event.pointerId);
-  };
-  surface.onpointermove = event => {
-    if (drag?.id !== event.pointerId) return;
-    const limit = stage.clientWidth * .75;
-    move(Math.max(-limit, Math.min(limit, event.clientX - drag.x)));
-  };
-
-  async function settle() {
-    busy = true;
-    await glide(offset, 0, 190, 'ease-out');
-    busy = false;
-  }
-  surface.onpointerup = event => {
-    if (drag?.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    drag = null;
-    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
-      step(dx < 0 ? 1 : -1);
+  function render() {
+    const p = current;
+    hero.style.setProperty('--console-accent', p ? color(p) : '#a884ff');
+    screen.dataset.mode = mode;
+    const loading = mode === 'reading' || mode === 'ejecting';
+    reading.hidden = !loading;
+    $('crtReadingText').textContent = t(mode === 'ejecting' ? 'console.ejecting' : 'console.reading');
+    $('crtStandby').hidden = !!p || loading;
+    $('crtProject').hidden = !p || loading;
+    const preview = $('crtPreview');
+    if (p) {
+      $('crtTitle').textContent = title(p);
+      $('crtCategory').textContent = categoryLabel(p.category, document.documentElement.lang) + ' / ' + local(p.preview);
+      $('crtDescription').textContent = local(p.description);
+      $('crtTech').textContent = local(p.tech);
+      $('crtDetails').href = safeURL(p.page) || '#proyectos';
+      const src = safeURL(p.disc.preview);
+      if (src && preview.getAttribute('src') !== src) {
+        preview.hidden = false;
+        preview.src = src;
+      }
+      if (!src) preview.hidden = true;
     } else {
-      settle();
+      preview.hidden = true;
+      preview.removeAttribute('src');
     }
-  };
-  surface.onlostpointercapture = surface.onpointercancel = () => {
-    if (!drag) return;
-    drag = null;
-    settle();
-  };
+    status.textContent = t(loading ? 'console.' + mode : p ? 'console.loaded' : 'console.standby') + (p && !loading ? ' · ' + title(p) : '');
+    updateButtons();
+  }
+
+  $('crtPreview').addEventListener('error', () => { $('crtPreview').hidden = true; });
+
+  function populate(list, loaded) {
+    games = list.filter(p => p.category === 'videojuegos' && p.disc);
+    buttons.clear();
+    shelf.replaceChildren();
+    for (const p of games) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'disc-choice';
+      button.style.setProperty('--disc-color', color(p));
+      button.dataset.projectId = p.id;
+      const label = document.createElement('span');
+      label.className = 'disc-label';
+      label.textContent = title(p);
+      button.append(makeDisc(p), label);
+      button.addEventListener('click', () => insert(p));
+      shelf.append(button);
+      buttons.set(p.id, button);
+    }
+    shelf.setAttribute('aria-busy', 'false');
+    $('discError').hidden = loaded && games.length > 0;
+    render();
+  }
+
+  // A real fixed-position copy moves between the shelf and the optical slot.
+  async function fly(p, reverse) {
+    if (reduced.matches || !Element.prototype.animate) return;
+    const source = buttons.get(p.id)?.querySelector('.library-disc');
+    if (!source) return;
+    const a = source.getBoundingClientRect();
+    const b = drive.getBoundingClientRect();
+    const clone = makeDisc(p);
+    clone.classList.add('disc-flight');
+    clone.setAttribute('aria-hidden','true');
+    const size = a.width;
+    if (!size) return;
+    Object.assign(clone.style, { left: a.left + 'px', top: a.top + 'px', width: size + 'px', height: size + 'px' });
+    document.body.append(clone);
+    const x = b.left + b.width/2 - (a.left + size/2);
+    const y = b.top + b.height/2 - (a.top + size/2);
+    const scale = Math.min(1, b.width / size * .85);
+    const frames = [
+      {transform:'translate(0,0) rotate(0deg)', opacity:1},
+      {transform:'translate('+(x*.5)+'px,'+(y*.5-35)+'px) rotate(-18deg) scale(.8)', opacity:1, offset:.48},
+      {transform:'translate('+x+'px,'+y+'px) rotate(5deg) scale('+scale+',.11)', opacity:0}
+    ];
+    if (reverse) {
+      frames.reverse();
+      frames[1].offset=.52;
+    }
+    source.style.visibility = 'hidden';
+    try {
+      await clone.animate(frames, {duration:650,easing:'cubic-bezier(.22,.68,.24,1)',fill:'forwards'}).finished;
+    } catch (_) { /* Cancellation must not lock the console. */ }
+    finally { clone.remove(); source.style.visibility = ''; }
+  }
+
+  async function removeCurrent() {
+    if (!current) return;
+    const previous = current;
+    mode = 'ejecting';
+    render();
+    current = null;
+    drive.classList.remove('is-loaded');
+    await fly(previous,true);
+    mode = 'standby';
+    render();
+  }
+
+  async function insert(p) {
+    if (busy || current?.id === p.id) return;
+    busy = true;
+    updateButtons();
+    try {
+      await removeCurrent();
+      mode = 'reading';
+      hero.style.setProperty('--console-accent',color(p));
+      render();
+      hero.style.setProperty('--console-accent',color(p));
+      await fly(p,false);
+      current = p;
+      render();
+      await wait(350);
+      mode = 'loaded';
+    } finally {
+      busy = false;
+      mode = current ? 'loaded' : 'standby';
+      render();
+      if (station.getBoundingClientRect().top < 0 || screen.getBoundingClientRect().bottom > innerHeight) {
+        station.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+      }
+    }
+  }
+
+  eject.addEventListener('click', async () => {
+    if (busy || !current) return;
+    const old = current;
+    busy = true;
+    try { await removeCurrent(); }
+    finally {
+      busy = false;
+      mode = 'standby';
+      render();
+      buttons.get(old.id)?.focus({preventScroll:true});
+    }
+  });
+
+  document.addEventListener('y3st:projects', event => populate(event.detail.projects,event.detail.loaded));
+  document.addEventListener('y3st:language', render);
+  if (typeof projectLibrary.loaded === 'boolean') populate(projectLibrary.projects, projectLibrary.loaded);
+  else render();
 })();

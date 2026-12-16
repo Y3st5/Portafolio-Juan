@@ -13,8 +13,6 @@ Las categorías actuales son:
 | `id` | Español | English |
 | --- | --- | --- |
 | `videojuegos` | Videojuegos | Games |
-| `simulaciones` | Simulaciones | Simulations |
-| `shaders-tech` | Shaders / Tech | Shaders / Tech |
 
 Cada categoría crea automáticamente su botón de filtro. Si añades una categoría nueva al array `categories`, el filtro aparece solo. Si usas una categoría no declarada en un proyecto, la web crea un filtro de respaldo con ese `id` como nombre.
 
@@ -76,7 +74,7 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
 - `id`: identificador único, sin espacios. Se usa para abrir la ficha técnica.
 - `category`: uno de los `id` del array `categories`.
 - `layout`: `featured` (tarjeta grande), `standard` (tarjeta normal) o `wide` (fila completa).
-- `visual`: `sweetdream`, `gremios`, `whatif`, `fastwaiter`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
+- `visual`: `sweetdream`, `gremios`, `whatif`, `fastwaiter` o cualquier otro valor para usar el arte genérico.
 - `mediaCode` y `engine`: etiquetas cortas que aparecen sobre la portada.
 - `tech`: texto técnico de la tarjeta y de la ficha. Acepta un string o un objeto `{ "es": "...", "en": "..." }`.
 - `tags`, `preview`, `title`, `description`: textos bilingües. También aceptan un string si es igual en ambos idiomas.
@@ -130,7 +128,7 @@ Los proyectos que incluyen `media` abren una ficha ampliada con galería, descri
 
 ### Arte de la tarjeta
 
-Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-gremios`, `art-whatif`, `art-fastwaiter`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
+Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-gremios`, `art-whatif`, `art-fastwaiter`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
 
 ## Sweet Dream
 

@@ -95,6 +95,22 @@ state.grid = quality.grid;
 
 const translations = {
   es: {
+    'console.label': "Consola de proyectos",
+    'console.insert': "Inserta un disco",
+    'console.hint': "Elige un juego de la biblioteca para explorar su ficha.",
+    'console.browse': "Ver discos ↓",
+    'console.eject': "Expulsar disco",
+    'console.ejectShort': "Expulsar",
+    'console.standby': "Sin disco",
+    'console.library': "Biblioteca de juegos",
+    'console.libraryHint': "Selecciona un disco para insertarlo en la consola.",
+    'console.error': "No se pudo cargar la biblioteca. Consulta los proyectos más abajo.",
+    'console.stack': "Conocer stack",
+    'console.reading': "Leyendo disco…",
+    'console.ejecting': "Expulsando disco…",
+    'console.loaded': "Disco cargado",
+    'console.select': "Insertar",
+    'console.selected': "Insertado",
     'meta.title': 'Y3st — Ingeniero de Videojuegos y Simulaciones',
     'meta.description': 'Portafolio de desarrollo de videojuegos con Unity y Unreal Engine, simulaciones en tiempo real, C#, gráficos 3D y experiencias VR.',
 
@@ -115,9 +131,7 @@ const translations = {
     'reel.prev': 'Juego anterior',
     'reel.next': 'Juego siguiente',
     'lab.sheet': 'Ver ficha',
-    'lab.physics': 'Física en realidad virtual',
     'lab.horror': 'Terror narrativo',
-    'lab.crowds': 'Simulación de multitudes',
     'lab.top': 'Volver al inicio',
     'hero.badge': 'Disponible para nuevos proyectos',
     'hero.title1': 'Ingeniería de',
@@ -170,6 +184,22 @@ const translations = {
   },
 
   en: {
+    'console.label': "Project console",
+    'console.insert': "Insert a disc",
+    'console.hint': "Choose a game from the library to explore its details.",
+    'console.browse': "Browse discs ↓",
+    'console.eject': "Eject disc",
+    'console.ejectShort': "Eject",
+    'console.standby': "No disc",
+    'console.library': "Game library",
+    'console.libraryHint': "Select a disc to insert it into the console.",
+    'console.error': "Could not load the library. Browse the projects below.",
+    'console.stack': "Explore stack",
+    'console.reading': "Reading disc…",
+    'console.ejecting': "Ejecting disc…",
+    'console.loaded': "Disc loaded",
+    'console.select': "Insert",
+    'console.selected': "Inserted",
     'meta.title': 'Y3st — Game Dev & Simulation Engineer',
     'meta.description': 'Game development portfolio with Unity and Unreal Engine, real-time simulation, C#, 3D graphics and VR experience.',
 
@@ -329,6 +359,7 @@ function applyLanguage(lang, options) {
     renderModal(currentModalId, { autoplay: false, restoreMedia: true });
   }
 
+  document.dispatchEvent(new CustomEvent('y3st:language', { detail: next }));
   if (announce) announceLanguage(next);
 }
 
@@ -1611,7 +1642,9 @@ async function init() {
     initModal();
     initAnimations();
 
-    await loadProjectLibrary();
+    const libraryLoaded = await loadProjectLibrary();
+    projectLibrary.loaded = libraryLoaded;
+    document.dispatchEvent(new CustomEvent('y3st:projects', { detail: { projects: projectLibrary.projects, loaded: libraryLoaded } }));
     renderFilters();
     renderProjects();
     initFilters();
