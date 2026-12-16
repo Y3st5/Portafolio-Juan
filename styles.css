@@ -2607,7 +2607,7 @@ h2 {
 .discipline-list strong { font-size:clamp(1.35rem,3vw,2.55rem); letter-spacing:-.05em; }
 .discipline-case { text-align:right; color:#c0bdd8; text-decoration:underline; text-underline-offset:4px; }
 .footer { isolation:isolate; background:#080c17; }
-.footer::before { inset:0; background:linear-gradient(90deg,#080c17 15%,#080c17f0 42%,#080c1740),url('assets/neon-drift/shot-04.webp') center right/cover; opacity:.92; }
+.footer::before { inset:0; background:linear-gradient(90deg,#080c17 15%,#080c17f0 42%,#080c1740),url('assets/sweet-dream/menu.png') center right/cover; opacity:.92; }
 .footer-inner { max-width:var(--container); text-align:left; }
 .footer .eyebrow,.footer .social-links { justify-content:flex-start; }
 .footer p { margin-left:0; }
@@ -2669,15 +2669,19 @@ h2 {
 /* Printed artwork sits under the reflective lacquer and center hub. */
 .game-disc { overflow:hidden; container-type:inline-size; }
 .disc-name { bottom:18%; font:900 clamp(1.25rem,10cqw,3rem)/.94 var(--font-body); text-transform:uppercase; }
-.game-disc[data-cover="neon"] .disc-name { font-style:italic; color:#fbf0ff; text-shadow:2px 3px #ab278b,0 4px 9px #120721; }
-.game-disc[data-cover="lumen"] { background:repeating-radial-gradient(circle at 50% 18%,#9bfdcf 0 1px,#114c42 2px 17px,#143c35 18px 26px); }
-.game-disc[data-cover="eco"] { background:conic-gradient(from 28deg at 54% 36%,#705ca7,#231c45,#c7afff,#463353,#6b8eaa,#705ca7); }
-.game-disc[data-cover="mosaico"] { background:repeating-conic-gradient(from 45deg,#efb565 0 25%,#a54c36 0 50%) 50%/19% 19%; }
-.game-disc:not([data-cover="neon"]) .disc-art { inset:5% 16% auto; width:68%; height:56%; object-fit:cover; border-radius:30% 30% 8% 8%; mask-image:linear-gradient(black 70%,transparent); }
-.game-disc[data-cover="lumen"] .disc-name { letter-spacing:.12em; color:#c6ffe2; }
-.game-disc[data-cover="eco"] .disc-name { font-family:Georgia,serif; font-style:italic; }
-.game-disc[data-cover="mosaico"] .disc-name { color:#fff1ce; text-shadow:2px 3px #7b3424,0 2px 8px #482017; }
+.game-disc[data-cover="sweet"] { background:radial-gradient(circle,#21102c,#07040c); }
+.game-disc[data-cover="sweet"] .disc-art { inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.075); }
+.game-disc[data-cover="sweet"] .disc-name { display:none; }
 .featured-reel .reel-sheet { background:#222e40; color:white; padding:.65rem 1rem; border:1px solid #48566d; border-radius:2rem; }
+
+/* Sweet Dream: ficha de terror dentro del archivo de proyectos. */
+.card[data-project-id="sweet-dream"] { border-color:rgba(197,108,255,.34); }
+.card[data-project-id="sweet-dream"]::before { background:linear-gradient(90deg,transparent,rgba(197,108,255,.85),rgba(120,30,160,.4),transparent); opacity:.7; }
+.card[data-project-id="sweet-dream"]:hover { border-color:rgba(197,108,255,.72); box-shadow:0 30px 90px -40px rgba(176,58,214,.55),0 0 0 1px rgba(197,108,255,.16); }
+.card[data-project-id="sweet-dream"] .tag { color:#f0dcff; border-color:rgba(197,108,255,.42); border-left-color:#c56cff; background:rgba(40,10,52,.78); }
+.card[data-project-id="sweet-dream"] .media-engine { color:#eab8ff; border-color:rgba(197,108,255,.3); }
+.card[data-project-id="sweet-dream"] .card-media::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:repeating-linear-gradient(0deg,rgba(2,0,6,.28) 0 1px,transparent 1px 3px); opacity:.55; mix-blend-mode:multiply; }
+.card[data-project-id="sweet-dream"] .card-media:hover .card-art { filter:saturate(1.1) contrast(1.08) brightness(1.02); }
 
 /* Full-width studio behind the hero content. */
 .hero { isolation:isolate; max-width:none; min-height:85svh; padding-inline:max(var(--gutter),calc((100% - 76rem)/2)); }

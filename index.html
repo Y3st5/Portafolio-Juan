@@ -104,22 +104,16 @@
 
       </div>
       <figure class="featured-reel">
-        <h2 class="reel-title" aria-live="polite">Neon Drift</h2>
-        <audio loop preload="none" src="assets/music/demo-neon-drift.mp3"></audio>
+        <h2 class="reel-title" aria-live="polite">Sweet Dream</h2>
         <div class="reel-screen">
-        <div class="disc-lift"><div class="game-disc" data-cover="neon">
-        <img class="disc-art" src="assets/neon-drift/poster.webp" alt="" draggable="false">
-        <span class="disc-name" aria-hidden="true">Neon Drift</span>
+        <div class="disc-lift"><div class="game-disc" data-cover="sweet">
+        <img class="disc-art" src="assets/sweet-dream/cover.png" alt="" draggable="false">
+        <span class="disc-name" aria-hidden="true">Sweet Dream</span>
         <div class="reel-swipe" aria-hidden="true"></div>
         </div></div>
         </div>
-        <figcaption><div><small>Unity / Gameplay</small></div>
-          <input class="reel-volume" type="range" min="0" max="100" value="45" aria-label="Volumen de la música" data-i18n-aria="reel.volume">
-          <div class="reel-nav">
-          <button type="button" data-step="-1" data-i18n-aria="reel.prev" aria-label="Juego anterior">‹</button>
-          <button type="button" data-step="1" data-i18n-aria="reel.next" aria-label="Juego siguiente">›</button>
-          </div>
-          <a href="./juegos/neon-drift.html" class="reel-sheet" data-i18n="lab.sheet">Ver ficha</a>
+        <figcaption><div><small>Unity / Terror</small></div>
+          <a href="./juegos/sweet-dream.html" class="reel-sheet" data-i18n="lab.sheet">Ver ficha</a>
         </figcaption>
       </figure>
       <div class="studio-backdrop" aria-hidden="true"><canvas id="sim-canvas" aria-hidden="true"></canvas></div>
@@ -145,9 +139,7 @@
       <p class="projects-empty" id="projectsEmpty" data-i18n="projects.empty" hidden>No hay proyectos en la biblioteca todavía. Añade entradas en projects.json.</p>
 
       <!-- Portadas base. script.js las clona según el campo "visual" de projects.json. -->
-      <template id="art-lumen"><img class="card-art" style="object-fit:contain;background:#101827" src="./assets/arcade/lumen.png" alt="" loading="lazy"></template>
-      <template id="art-eco"><img class="card-art" style="object-fit:contain;background:#101827" src="./assets/arcade/eco.png" alt="" loading="lazy"></template>
-      <template id="art-mosaico"><img class="card-art" style="object-fit:contain;background:#101827" src="./assets/arcade/mosaico.png" alt="" loading="lazy"></template>
+      <template id="art-sweetdream"><img class="card-art" style="object-fit:cover;object-position:center" src="./assets/sweet-dream/menu.png" alt="" loading="lazy"></template>
       <template id="art-fluid">
         <svg class="card-art" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs>
@@ -196,146 +188,6 @@
             <text x="32" y="44">CHAOS // FLUID SOLVER</text>
             <text x="32" y="60" fill="#8b9bb0" opacity=".7">PRESSURE 1.42 MPa</text>
             <text x="662" y="440" text-anchor="end" fill="#a78bfa">VR-XR / 90Hz</text>
-          </g>
-        </svg>
-      </template>
-
-      <template id="art-tactical">
-        <svg class="card-art" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="tc-bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#050a17"/><stop offset=".6" stop-color="#081123"/><stop offset="1" stop-color="#0c0a1e"/>
-            </linearGradient>
-            <radialGradient id="tc-hub" cx="50%" cy="50%" r="50%">
-              <stop stop-color="#00f0ff" stop-opacity=".3"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="tc-sweep" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#00f0ff" stop-opacity=".28"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/>
-            </linearGradient>
-            <pattern id="tc-grid" width="34" height="34" patternUnits="userSpaceOnUse">
-              <path d="M34 0H0v34" fill="none" stroke="#6fb7ff" stroke-opacity=".09" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="480" fill="url(#tc-bg)"/>
-          <rect width="800" height="480" fill="url(#tc-grid)"/>
-          <g fill="#0b1830" stroke="#2b6b9e" stroke-opacity=".5" stroke-width="1">
-            <path d="M80 110l150-28 30 108-152 30Z"/>
-            <path d="M520 66l142 34-32 122-140-34Z" opacity=".7"/>
-            <path d="M120 320l118-22 26 96-122 24Z" opacity=".8"/>
-            <path d="M410 330l96-60 92 74-96 60Z" opacity=".65"/>
-            <path d="M610 300l84 46-50 74-86-46Z" opacity=".55"/>
-          </g>
-          <g fill="none" stroke="#00f0ff" stroke-width="1.2" stroke-dasharray="7 7" opacity=".65">
-            <path d="M170 210C250 160 330 182 392 238s126 48 190 10"/>
-            <path d="M180 236C270 210 330 236 398 280s124 34 174 6" opacity=".45"/>
-          </g>
-          <path d="M646 248l20 6-14 15" fill="none" stroke="#00f0ff" stroke-width="1.4"/>
-          <circle cx="602" cy="238" r="168" fill="url(#tc-hub)"/>
-          <g fill="none" stroke="#00f0ff" opacity=".45">
-            <circle cx="602" cy="238" r="66"/>
-            <circle cx="602" cy="238" r="112" stroke-dasharray="2 8"/>
-            <circle cx="602" cy="238" r="158" stroke-dasharray="1 14"/>
-            <path d="M602 70v336M434 238h336" opacity=".25"/>
-          </g>
-          <path d="M602 238 602 80a158 158 0 0 1 137 79Z" fill="url(#tc-sweep)"/>
-          <g fill="#ff5c7a">
-            <circle cx="470" cy="185" r="5"/><circle cx="512" cy="306" r="4.5"/><circle cx="688" cy="160" r="4"/>
-          </g>
-          <g fill="none" stroke="#ff5c7a" stroke-width="1" opacity=".7">
-            <path d="M456 171h28v28h-28zM500 292h24v24h-24zM676 148h24v24h-24z"/>
-          </g>
-          <g fill="#7df9ff">
-            <circle cx="196" cy="214" r="3"/><circle cx="358" cy="252" r="3"/><circle cx="612" cy="352" r="3"/>
-          </g>
-          <g font-family="'JetBrains Mono',monospace" font-size="11" fill="#7df9ff" opacity=".7">
-            <text x="32" y="44">TACTICAL AI // BEHAVIOUR TREE</text>
-            <text x="32" y="60" fill="#8b9bb0" opacity=".7">SQUAD LINK — STABLE</text>
-            <text x="740" y="444" text-anchor="end" fill="#ff8fa3">HOSTILES: 03</text>
-          </g>
-        </svg>
-      </template>
-
-      <template id="art-racer">
-        <svg class="card-art" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="nr-bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#07040f"/>
-              <stop offset=".52" stop-color="#12051f"/>
-              <stop offset="1" stop-color="#03070d"/>
-            </linearGradient>
-            <radialGradient id="nr-glow" cx="50%" cy="50%" r="50%">
-              <stop stop-color="#ff2d7a" stop-opacity=".5"/>
-              <stop offset=".5" stop-color="#7000ff" stop-opacity=".28"/>
-              <stop offset="1" stop-color="#7000ff" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="nr-track" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="#ff2d7a" stop-opacity=".04"/>
-              <stop offset=".55" stop-color="#241040" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#00f0ff" stop-opacity=".14"/>
-            </linearGradient>
-            <linearGradient id="nr-rail" x1="0" y1="0" x2="1" y2="0">
-              <stop stop-color="#00f0ff" stop-opacity=".18"/>
-              <stop offset=".5" stop-color="#7df9ff" stop-opacity=".95"/>
-              <stop offset="1" stop-color="#ff2d7a" stop-opacity=".9"/>
-            </linearGradient>
-            <pattern id="nr-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M40 0H0v40" fill="none" stroke="#ff8fb8" stroke-opacity=".07" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="480" fill="url(#nr-bg)"/>
-          <rect width="800" height="480" fill="url(#nr-grid)"/>
-          <circle cx="400" cy="212" r="250" fill="url(#nr-glow)"/>
-          <g fill="none" stroke="#ff2d7a" opacity=".4">
-            <circle cx="400" cy="212" r="74" stroke-dasharray="2 9"/>
-            <circle cx="400" cy="212" r="118" stroke-dasharray="1 14" opacity=".6"/>
-            <circle cx="400" cy="212" r="164" stroke-dasharray="1 18" opacity=".35"/>
-          </g>
-          <g fill="none" stroke="#7df9ff" opacity=".45">
-            <path d="M150 212h500" opacity=".3"/>
-            <path d="M400 48v328" opacity=".14"/>
-          </g>
-          <path d="M0 250H800" stroke="#ff2d7a" stroke-opacity=".38" stroke-width="1.4"/>
-          <path d="M400 250 60 480h680Z" fill="url(#nr-track)"/>
-          <g fill="none" stroke-linecap="round">
-            <path d="M400 250 60 480" stroke="url(#nr-rail)" stroke-width="2.4"/>
-            <path d="M400 250 740 480" stroke="url(#nr-rail)" stroke-width="2.4"/>
-            <path d="M400 250 250 480" stroke="#7df9ff" stroke-opacity=".28" stroke-width="1"/>
-            <path d="M400 250 550 480" stroke="#7df9ff" stroke-opacity=".28" stroke-width="1"/>
-          </g>
-          <g stroke="#7df9ff" stroke-opacity=".3" stroke-width="1">
-            <path d="M352 286h96"/>
-            <path d="M312 330h176"/>
-            <path d="M252 386h296"/>
-            <path d="M164 456h472"/>
-          </g>
-          <g fill="none" stroke-linecap="round">
-            <path d="M92 442C232 398 318 332 390 266" stroke="#00f0ff" stroke-opacity=".6" stroke-width="2"/>
-            <path d="M708 442C568 398 482 332 410 266" stroke="#ff2d7a" stroke-opacity=".55" stroke-width="2"/>
-            <path d="M140 468C270 420 340 358 398 296" stroke="#7df9ff" stroke-opacity=".25" stroke-width="1"/>
-            <path d="M660 468C530 420 460 358 402 296" stroke="#ff8fb8" stroke-opacity=".28" stroke-width="1"/>
-          </g>
-          <g fill="#7df9ff">
-            <circle cx="238" cy="338" r="2.4" opacity=".7"/>
-            <circle cx="562" cy="318" r="2.2" opacity=".55"/>
-            <circle cx="312" cy="406" r="2" opacity=".4"/>
-            <circle cx="498" cy="372" r="1.8" opacity=".45"/>
-          </g>
-          <g transform="translate(400 402)">
-            <ellipse cx="0" cy="36" rx="76" ry="15" fill="#ff2d7a" opacity=".2"/>
-            <path d="M-58 16 0 -30 58 16 20 10 0 36 -20 10Z" fill="#08101f" stroke="#7df9ff" stroke-width="1.6"/>
-            <path d="M0 -14 0 28" stroke="#ff2d7a" stroke-width="1.4" opacity=".9"/>
-            <g fill="#ff2d7a">
-              <circle cx="-12" cy="28" r="3.2"/>
-              <circle cx="12" cy="28" r="3.2"/>
-            </g>
-            <g stroke="#ff8fb8" stroke-width="1" opacity=".6">
-              <path d="M-34 18 -20 28M34 18 20 28"/>
-            </g>
-          </g>
-          <g font-family="'JetBrains Mono',monospace" fill="#7df9ff" opacity=".72">
-            <text x="400" y="74" text-anchor="middle" font-size="11" fill="#ff8fb8">NEON DRIFT // VECTOR GP</text>
-            <text x="400" y="92" text-anchor="middle" font-size="9" fill="#8b9bb0" opacity=".7">GHOST SYNC — 00.02s</text>
-            <text x="400" y="454" text-anchor="middle" font-size="10" fill="#7df9ff" opacity=".55">LAP 03 / 05 — SECTOR 07</text>
           </g>
         </svg>
       </template>
@@ -411,10 +263,10 @@
           <strong data-i18n="lab.physics">Física en realidad virtual</strong>
           <span class="discipline-case">Chaos Physics</span>
         </button>
-        <button type="button" onclick="openModal('game1')">
+        <button type="button" onclick="location.assign('./juegos/sweet-dream.html')">
           <span class="discipline-tech">Unity / C#</span>
-          <strong data-i18n="lab.ai">IA de combate</strong>
-          <span class="discipline-case">Protocolo Aegis</span>
+          <strong data-i18n="lab.horror">Terror narrativo</strong>
+          <span class="discipline-case">Sweet Dream</span>
         </button>
         <button type="button" onclick="openModal('tech1')">
           <span class="discipline-tech">HLSL / GPU</span>

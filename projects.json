@@ -24,9 +24,270 @@
   ],
   "projects": [
     {
+      "id": "sweet-dream",
+      "category": "videojuegos",
+      "layout": "featured",
+      "visual": "sweetdream",
+      "mediaCode": "GAME.01",
+      "engine": "UNITY",
+      "tech": {
+        "es": "Unity • C# • Terror narrativo",
+        "en": "Unity • C# • Narrative horror"
+      },
+      "tags": {
+        "es": "VIDEOJUEGO // TERROR PSICOLÓGICO",
+        "en": "GAME // PSYCHOLOGICAL HORROR"
+      },
+      "preview": {
+        "es": "DEMO EN DESARROLLO",
+        "en": "WORK IN PROGRESS"
+      },
+      "title": {
+        "es": "Sweet Dream: Pesadilla en la Fábrica Abandonada",
+        "en": "Sweet Dream: Nightmare at the Abandoned Factory"
+      },
+      "description": {
+        "es": "Terror en primera persona en una fábrica de juguetes abandonada. Un sistema operativo de 2004, cintas de cassette y una mascota de felpa que no debería estar sonriendo.",
+        "en": "First-person horror in an abandoned toy factory. A 2004 operating system, cassette tapes and a plush mascot that should not be smiling."
+      },
+      "media": {
+        "gallery": [
+          {
+            "src": "./assets/sweet-dream/menu.png",
+            "alt": {
+              "es": "Menú principal de Sweet Dream con el logotipo sobre una habitación violeta, un monitor CRT encendido y las opciones Jugar, Opciones y Salir.",
+              "en": "Sweet Dream main menu with the logo over a purple room, a switched-on CRT monitor and the Play, Options and Exit entries."
+            },
+            "caption": {
+              "es": "Menú principal // FACTORY OS v1.0.3",
+              "en": "Main menu // FACTORY OS v1.0.3"
+            }
+          },
+          {
+            "src": "./assets/sweet-dream/options.png",
+            "alt": {
+              "es": "Pantalla de opciones del juego: un monitor muestra Sweet Dream OS y cuatro cassettes etiquetados General, Sonidos, Controles y Créditos.",
+              "en": "Game options screen: a monitor shows Sweet Dream OS and four cassettes labelled General, Sounds, Controls and Credits."
+            },
+            "caption": {
+              "es": "Opciones por cassettes",
+              "en": "Cassette-based options"
+            }
+          },
+          {
+            "src": "./assets/sweet-dream/factory.png",
+            "alt": {
+              "es": "Vista del editor de Unity con una gasolinera y una fábrica de neón en una calle nocturna cubierta de niebla violeta.",
+              "en": "Unity editor view of a gas station and a neon factory on a night street covered in purple fog."
+            },
+            "caption": {
+              "es": "Bloque de exploración en Unity",
+              "en": "Exploration block in Unity"
+            }
+          }
+        ]
+      },
+      "sheet": {
+        "eyebrow": {
+          "es": "DEMO EN DESARROLLO // FACTORY OS v1.0.3",
+          "en": "WORK IN PROGRESS // FACTORY OS v1.0.3"
+        },
+        "overview": {
+          "es": "Sweet Dream es un juego de terror en primera persona ambientado en una fábrica de juguetes abandonada. El jugador llega a una instalación que lleva años cerrada y encuentra un equipo encendido, con la fecha del 24 de junio de 2004, y un sistema operativo que sigue funcionando como si alguien lo hubiera usado hace minutos. La atmósfera se construye con niebla violeta, luces de sodio, pasillos industriales y una mascota de felpa que observa desde los carteles, los monitores y la oscuridad. El menú, las opciones y los archivos del juego viven dentro de ese sistema operativo diegético: elegir una opción es insertar un cassette.",
+          "en": "Sweet Dream is a first-person horror game set in an abandoned toy factory. The player arrives at a facility that has been closed for years and finds a computer still running, dated June 24, 2004, and an operating system that behaves as if someone used it minutes ago. Purple fog, sodium lights, industrial corridors and a plush mascot watching from posters, monitors and the dark build the atmosphere. The menu, options and game files live inside that diegetic operating system: choosing an option means inserting a cassette."
+        },
+        "facts": [
+          {
+            "label": {
+              "es": "Género",
+              "en": "Genre"
+            },
+            "value": {
+              "es": "Terror psicológico en primera persona",
+              "en": "First-person psychological horror"
+            }
+          },
+          {
+            "label": {
+              "es": "Ambientación",
+              "en": "Setting"
+            },
+            "value": {
+              "es": "Fábrica de juguetes abandonada, 2004",
+              "en": "Abandoned toy factory, 2004"
+            }
+          },
+          {
+            "label": {
+              "es": "Cámara",
+              "en": "Camera"
+            },
+            "value": {
+              "es": "Primera persona",
+              "en": "First person"
+            }
+          },
+          {
+            "label": {
+              "es": "Plataforma",
+              "en": "Platform"
+            },
+            "value": {
+              "es": "PC (Windows)",
+              "en": "PC (Windows)"
+            }
+          },
+          {
+            "label": {
+              "es": "Motor",
+              "en": "Engine"
+            },
+            "value": "Unity · C#"
+          },
+          {
+            "label": {
+              "es": "Estado",
+              "en": "Status"
+            },
+            "value": {
+              "es": "Demo en desarrollo",
+              "en": "Demo in development"
+            }
+          }
+        ],
+        "features": [
+          {
+            "title": {
+              "es": "Interfaz diegética",
+              "en": "Diegetic interface"
+            },
+            "text": {
+              "es": "El menú y las opciones son parte del mundo: un sistema operativo de 2004 mostrado en un monitor CRT, con cintas de cassette para cada ajuste.",
+              "en": "The menu and options are part of the world: a 2004 operating system shown on a CRT monitor, with a cassette tape for each setting."
+            }
+          },
+          {
+            "title": {
+              "es": "Atmósfera de fábrica",
+              "en": "Factory atmosphere"
+            },
+            "text": {
+              "es": "Niebla violeta, luces de sodio, carteles desgastados y pasarelas metálicas construyen un espacio que parece abandonado pero nunca del todo vacío.",
+              "en": "Purple fog, sodium lights, worn posters and metal catwalks build a space that feels abandoned but never entirely empty."
+            }
+          },
+          {
+            "title": {
+              "es": "La mascota",
+              "en": "The mascot"
+            },
+            "text": {
+              "es": "Un dinosaurio de felpa heredado de los viejos anuncios de la fábrica aparece en carteles, cajas y cintas: siempre sonriendo, siempre mirando hacia el jugador.",
+              "en": "A plush dinosaur inherited from the factory's old adverts appears on posters, boxes and tapes: always smiling, always facing the player."
+            }
+          },
+          {
+            "title": {
+              "es": "Terror sin combate",
+              "en": "Horror without combat"
+            },
+            "text": {
+              "es": "La tensión nace de la exploración, el sonido y la lectura de pistas. No hay armas: solo decisiones sobre qué encender y qué dejar apagado.",
+              "en": "Tension comes from exploration, sound and reading clues. There are no weapons: only decisions about what to switch on and what to leave off."
+            }
+          }
+        ],
+        "tech": [
+          {
+            "label": {
+              "es": "Motor",
+              "en": "Engine"
+            },
+            "value": "Unity"
+          },
+          {
+            "label": {
+              "es": "Lenguaje",
+              "en": "Language"
+            },
+            "value": "C#"
+          },
+          {
+            "label": {
+              "es": "Render",
+              "en": "Rendering"
+            },
+            "value": {
+              "es": "Iluminación volumétrica · niebla morada · post-proceso CRT",
+              "en": "Volumetric lighting · purple fog · CRT post-processing"
+            }
+          },
+          {
+            "label": {
+              "es": "Interacción",
+              "en": "Interaction"
+            },
+            "value": {
+              "es": "Exploración en primera persona · objetos inspeccionables",
+              "en": "First-person exploration · inspectable objects"
+            }
+          },
+          {
+            "label": {
+              "es": "UI",
+              "en": "UI"
+            },
+            "value": {
+              "es": "Menú diegético dentro del juego",
+              "en": "In-world diegetic menu"
+            }
+          },
+          {
+            "label": {
+              "es": "Audio",
+              "en": "Audio"
+            },
+            "value": {
+              "es": "Ambiente industrial · zumbido de tubos · cintas",
+              "en": "Industrial ambience · tube hum · tapes"
+            }
+          }
+        ],
+        "note": {
+          "es": "Proyecto personal en desarrollo. Las capturas pertenecen a la demo actual y el contenido puede cambiar antes del lanzamiento.",
+          "en": "Personal project in development. Screenshots come from the current demo and content may change before release."
+        }
+      },
+      "specs": [
+        "TERROR",
+        "UNITY",
+        "PRIMERA PERSONA"
+      ],
+      "link": {
+        "url": "",
+        "label": {
+          "es": "Ver ficha",
+          "en": "View sheet"
+        }
+      },
+      "details": {
+        "es": {
+          "challenge": "Construir terror con recursos limitados: un único escenario industrial, poca luz y una mascota reconocible sin depender de sustos fáciles ni de combate.",
+          "solution": "Un sistema de iluminación volumétrica morada, sonido posicional y una interfaz diegética que mezcla el menú del juego con un sistema operativo de 2004. La exploración se apoya en pistas físicas: notas, cintas y cajas.",
+          "metrics": "Demo funcional con menú diegético, opciones por cassettes y primer bloque de exploración 3D jugable."
+        },
+        "en": {
+          "challenge": "Build horror with limited resources: a single industrial location, scarce light and a recognisable mascot without relying on cheap jump scares or combat.",
+          "solution": "A purple volumetric lighting setup, positional audio and a diegetic interface that blends the game menu with a 2004 operating system. Exploration relies on physical clues: notes, tapes and boxes.",
+          "metrics": "Playable demo with a diegetic menu, cassette-based options and a first 3D exploration block."
+        }
+      },
+      "page": "./juegos/sweet-dream.html"
+    },
+    {
       "id": "sim1",
       "category": "simulaciones",
-      "layout": "featured",
+      "layout": "standard",
       "visual": "fluid",
       "mediaCode": "SYS.01",
       "engine": "UE5",
@@ -71,59 +332,6 @@
           "metrics": "42% reduction in CPU frame time and motion-to-photon latency below 18 ms."
         }
       }
-    },
-    {
-      "id": "game1",
-      "category": "videojuegos",
-      "layout": "standard",
-      "visual": "tactical",
-      "mediaCode": "GAME.02",
-      "engine": "UNITY",
-      "tech": {
-        "es": "Unity • C# • IA Behaviour Trees",
-        "en": "Unity • C# • Behaviour Tree AI"
-      },
-      "tags": {
-        "es": "VIDEOJUEGO // ACTION",
-        "en": "GAME // ACTION"
-      },
-      "preview": {
-        "es": "DEMO JUGABLE",
-        "en": "PLAYABLE DEMO"
-      },
-      "title": {
-        "es": "Protocolo Aegis: Tactical Shooter",
-        "en": "Aegis Protocol: Tactical Shooter"
-      },
-      "description": {
-        "es": "Sistema de combate táctico con IA enemiga adaptativa, cobertura dinámica y balística calculada por trayectoria.",
-        "en": "Tactical combat system with adaptive enemy AI, dynamic cover and trajectory-based ballistics."
-      },
-      "specs": [
-        "GAMEPLAY",
-        "AI",
-        "NAVMESH"
-      ],
-      "link": {
-        "url": "",
-        "label": {
-          "es": "Jugar WebGL",
-          "en": "Play WebGL"
-        }
-      },
-      "details": {
-        "es": {
-          "challenge": "Crear escuadrones enemigos capaces de flanquear y coordinar fuego de supresión sin depender de rutas pre-programadas.",
-          "solution": "Sistema de evaluación táctica de puntos de cobertura mediante Raycasting espacial y árboles de comportamiento modulares.",
-          "metrics": "Soporte para 24 agentes simultáneos con un coste menor a 1.5 ms por frame."
-        },
-        "en": {
-          "challenge": "Create enemy squads capable of flanking and coordinating suppressive fire without relying on pre-scripted routes.",
-          "solution": "Tactical evaluation of cover points using spatial raycasting and modular behaviour trees.",
-          "metrics": "Support for 24 simultaneous agents at a cost below 1.5 ms per frame."
-        }
-      },
-      "page": "./juegos/protocolo-aegis.html"
     },
     {
       "id": "tech1",
@@ -173,426 +381,6 @@
           "metrics": "Constant 120 FPS at 1440p with 100,000 active instances."
         }
       }
-    },
-    {
-      "id": "demo-neon-drift",
-      "category": "videojuegos",
-      "layout": "wide",
-      "visual": "racer",
-      "mediaCode": "DEMO.04",
-      "engine": "UNITY",
-      "tech": "Unity • C# • DOTS • URP",
-      "tags": {
-        "es": "VIDEOJUEGO // RACING",
-        "en": "GAME // RACING"
-      },
-      "preview": {
-        "es": "PROTOTIPO JUGABLE",
-        "en": "PLAYABLE PROTOTYPE"
-      },
-      "title": {
-        "es": "Neon Drift: Circuito Cero",
-        "en": "Neon Drift: Circuit Zero"
-      },
-      "description": {
-        "es": "Racing antigravedad arcade con derrapes vectoriales, circuitos modulares y duelos contrarreloj contra tu mejor vuelta.",
-        "en": "Arcade anti-gravity racing with vector drifting, modular circuits and time-attack duels against your best lap."
-      },
-      "media": {
-        "video": {
-          "src": "./assets/neon-drift/trailer.mp4",
-          "poster": "./assets/neon-drift/poster.webp",
-          "type": "video/mp4",
-          "duration": "00:12",
-          "caption": {
-            "es": "Tráiler de gameplay capturado en tiempo real desde la build 0.4.2 del prototipo.",
-            "en": "Gameplay trailer captured in real time from prototype build 0.4.2."
-          }
-        },
-        "gallery": [
-          {
-            "src": "./assets/neon-drift/shot-01.webp",
-            "alt": {
-              "es": "Pantalla de título de Neon Drift con el logotipo sobre un horizonte de neón.",
-              "en": "Neon Drift title screen with the logo over a neon horizon."
-            },
-            "caption": {
-              "es": "Secuencia de apertura",
-              "en": "Opening sequence"
-            }
-          },
-          {
-            "src": "./assets/neon-drift/shot-02.webp",
-            "alt": {
-              "es": "Vista de carrera con la nave del jugador, el rival fantasma y el HUD de velocidad.",
-              "en": "Race view with the player ship, ghost rival and speed HUD."
-            },
-            "caption": {
-              "es": "Sector 07, duelo contra el fantasma",
-              "en": "Sector 07, ghost duel"
-            }
-          },
-          {
-            "src": "./assets/neon-drift/shot-03.webp",
-            "alt": {
-              "es": "Aviso de derrape perfecto y cadena de puntos durante una curva.",
-              "en": "Perfect drift notice and score chain during a corner."
-            },
-            "caption": {
-              "es": "Cadena de derrape x3",
-              "en": "Drift chain x3"
-            }
-          },
-          {
-            "src": "./assets/neon-drift/shot-04.webp",
-            "alt": {
-              "es": "Pantalla de resultados con el mejor tiempo de vuelta, sectores y estadísticas.",
-              "en": "Results screen with best lap time, sectors and stats."
-            },
-            "caption": {
-              "es": "Resultados de vuelta y telemetría",
-              "en": "Lap results and telemetry"
-            }
-          }
-        ]
-      },
-      "sheet": {
-        "eyebrow": {
-          "es": "PROTOTIPO JUGABLE // BUILD 0.4.2",
-          "en": "PLAYABLE PROTOTYPE // BUILD 0.4.2"
-        },
-        "overview": {
-          "es": "Neon Drift: Circuito Cero es un racing arcade de antigravedad que apuesta por el derrape como lenguaje: cada curva es una decisión de agarre, ángulo y cadena de puntos. El prototipo combina circuitos modulares generados por semilla, rivales fantasma que replican tu mejor vuelta y un HUD de telemetría inspirado en los Arcade de los 90.",
-          "en": "Neon Drift: Circuit Zero is an arcade anti-gravity racer built around drifting as a language: every corner is a decision about grip, angle and score chain. The prototype combines seed-generated modular circuits, ghost rivals that replay your best lap and a telemetry HUD inspired by 90s arcade cabinets."
-        },
-        "facts": [
-          {
-            "label": {
-              "es": "Género",
-              "en": "Genre"
-            },
-            "value": {
-              "es": "Racing arcade antigravedad",
-              "en": "Arcade anti-gravity racing"
-            }
-          },
-          {
-            "label": {
-              "es": "Modo",
-              "en": "Mode"
-            },
-            "value": {
-              "es": "Contrarreloj + duelo fantasma",
-              "en": "Time attack + ghost duel"
-            }
-          },
-          {
-            "label": {
-              "es": "Jugadores",
-              "en": "Players"
-            },
-            "value": {
-              "es": "1 jugador, fantasmas asíncronos",
-              "en": "1 player, asynchronous ghosts"
-            }
-          },
-          {
-            "label": {
-              "es": "Plataforma",
-              "en": "Platform"
-            },
-            "value": {
-              "es": "PC (Windows), mando o teclado",
-              "en": "PC (Windows), gamepad or keyboard"
-            }
-          },
-          {
-            "label": {
-              "es": "Circuitos",
-              "en": "Circuits"
-            },
-            "value": {
-              "es": "12 trazados generados por semilla",
-              "en": "12 seed-generated layouts"
-            }
-          },
-          {
-            "label": {
-              "es": "Estado",
-              "en": "Status"
-            },
-            "value": {
-              "es": "Prototipo interno, sin publicar",
-              "en": "Internal prototype, unreleased"
-            }
-          }
-        ],
-        "features": [
-          {
-            "title": {
-              "es": "Derrape vectorial",
-              "en": "Vector drifting"
-            },
-            "text": {
-              "es": "Modelo de agarre lateral por ejes que premia ángulos limpios y encadena multiplicadores sin romper la trazada.",
-              "en": "Axis-based lateral grip model that rewards clean angles and chains multipliers without breaking the racing line."
-            }
-          },
-          {
-            "title": {
-              "es": "Rival fantasma",
-              "en": "Ghost rival"
-            },
-            "text": {
-              "es": "Replays de tu mejor vuelta reproducidos como un rival transparente, con delta de tiempo en vivo y deriva máxima de 20 ms.",
-              "en": "Replays of your best lap rendered as a translucent rival, with live time delta and a maximum drift of 20 ms."
-            }
-          },
-          {
-            "title": {
-              "es": "Circuitos modulares",
-              "en": "Modular circuits"
-            },
-            "text": {
-              "es": "Sectores que se ensamblan por semilla para producir curvas, horquillas y rectas distintas en cada partida.",
-              "en": "Sectors assembled by seed to produce different corners, hairpins and straights in every run."
-            }
-          },
-          {
-            "title": {
-              "es": "HUD de telemetría",
-              "en": "Telemetry HUD"
-            },
-            "text": {
-              "es": "Velocidad, mapa del circuito, sectores y estado del fantasma en una interfaz diegética de estética arcade.",
-              "en": "Speed, circuit map, sectors and ghost status in a diegetic interface with arcade styling."
-            }
-          }
-        ],
-        "tech": [
-          {
-            "label": {
-              "es": "Motor",
-              "en": "Engine"
-            },
-            "value": "Unity 6 · URP"
-          },
-          {
-            "label": {
-              "es": "Arquitectura",
-              "en": "Architecture"
-            },
-            "value": {
-              "es": "DOTS + Job System · simulación por lotes",
-              "en": "DOTS + Job System · batched simulation"
-            }
-          },
-          {
-            "label": {
-              "es": "Física",
-              "en": "Physics"
-            },
-            "value": {
-              "es": "Agarre lateral propio, sin WheelColliders",
-              "en": "Custom lateral grip, no WheelColliders"
-            }
-          },
-          {
-            "label": {
-              "es": "Render",
-              "en": "Rendering"
-            },
-            "value": "URP · batching · GPU instancing"
-          },
-          {
-            "label": {
-              "es": "Rendimiento",
-              "en": "Performance"
-            },
-            "value": {
-              "es": "60 FPS estables a 1080p",
-              "en": "Stable 60 FPS at 1080p"
-            }
-          },
-          {
-            "label": {
-              "es": "Entrada",
-              "en": "Input"
-            },
-            "value": {
-              "es": "Teclado / mando",
-              "en": "Keyboard / gamepad"
-            }
-          }
-        ],
-        "note": {
-          "es": "Material de demostración ficticio. El juego no está publicado; esta ficha forma parte del portafolio y puede retirarse sin afectar al resto del catálogo.",
-          "en": "Fictional demo material. The game is unreleased; this sheet is part of the portfolio and can be removed without affecting the rest of the catalogue."
-        }
-      },
-      "specs": [
-        "RACING",
-        "DOTS",
-        "DEMO"
-      ],
-      "link": {
-        "url": "",
-        "label": {
-          "es": "Ver ficha",
-          "en": "View sheet"
-        }
-      },
-      "details": {
-        "es": {
-          "challenge": "Encajar derrapes arcade, rivales fantasma y circuitos modulares sin perder los 60 FPS en PC y consolas de gama media.",
-          "solution": "Modelo de agarre lateral por ejes, generación de pistas por módulos y renderizado por lotes de estelas y partículas con DOTS y Job System.",
-          "metrics": "60 FPS estables en 1080p, 12 circuitos generados por semilla y réplicas fantasma con una deriva máxima de 20 ms."
-        },
-        "en": {
-          "challenge": "Combine arcade drifting, ghost rivals and modular circuits without losing 60 FPS on mid-range PCs and consoles.",
-          "solution": "Axis-based lateral grip model, module-driven track generation and batched rendering of trails and particles using DOTS and the Job System.",
-          "metrics": "Stable 60 FPS at 1080p, 12 seed-generated circuits and ghost replays with a maximum drift of 20 ms."
-        }
-      },
-      "page": "./juegos/neon-drift.html"
-    },
-    {
-      "id": "arcade-lumen",
-      "category": "videojuegos",
-      "layout": "standard",
-      "visual": "lumen",
-      "mediaCode": "ARCADE",
-      "engine": "WEB",
-      "tech": "HTML / CSS / JavaScript",
-      "tags": {
-        "es": "EJEMPLO JUGABLE",
-        "en": "PLAYABLE EXAMPLE"
-      },
-      "preview": {
-        "es": "TABLERO",
-        "en": "GAME BOARD"
-      },
-      "title": "Lumen",
-      "description": {
-        "es": "Apaga una cuadrícula de luces conectadas.",
-        "en": "Switch off a grid of interconnected lights."
-      },
-      "specs": [
-        "WEB",
-        "PUZZLE"
-      ],
-      "link": {
-        "url": "./assets/arcade/index.html#lumen",
-        "label": {
-          "es": "Jugar",
-          "en": "Play"
-        }
-      },
-      "details": {
-        "es": {
-          "challenge": "Apaga una cuadrícula de luces conectadas.",
-          "solution": "Apaga todas las luces. Cada casilla cambia también sus vecinas horizontales y verticales.",
-          "metrics": ""
-        },
-        "en": {
-          "challenge": "Switch off a grid of interconnected lights.",
-          "solution": "Switch off all lights. Each tile also toggles its horizontal and vertical neighbors.",
-          "metrics": ""
-        }
-      },
-      "page": "./juegos/lumen.html"
-    },
-    {
-      "id": "arcade-eco",
-      "category": "videojuegos",
-      "layout": "standard",
-      "visual": "eco",
-      "mediaCode": "ARCADE",
-      "engine": "WEB",
-      "tech": "HTML / CSS / JavaScript",
-      "tags": {
-        "es": "EJEMPLO JUGABLE",
-        "en": "PLAYABLE EXAMPLE"
-      },
-      "preview": {
-        "es": "TABLERO",
-        "en": "GAME BOARD"
-      },
-      "title": "Eco Prisma",
-      "description": {
-        "es": "Encuentra seis parejas de símbolos ocultos.",
-        "en": "Match six pairs of hidden symbols."
-      },
-      "specs": [
-        "WEB",
-        "PUZZLE"
-      ],
-      "link": {
-        "url": "./assets/arcade/index.html#eco",
-        "label": {
-          "es": "Jugar",
-          "en": "Play"
-        }
-      },
-      "details": {
-        "es": {
-          "challenge": "Encuentra seis parejas de símbolos ocultos.",
-          "solution": "Encuentra las seis parejas. Destapa dos símbolos por turno.",
-          "metrics": ""
-        },
-        "en": {
-          "challenge": "Match six pairs of hidden symbols.",
-          "solution": "Find all six pairs. Reveal two symbols per turn.",
-          "metrics": ""
-        }
-      },
-      "page": "./juegos/eco-prisma.html"
-    },
-    {
-      "id": "arcade-mosaico",
-      "category": "videojuegos",
-      "layout": "standard",
-      "visual": "mosaico",
-      "mediaCode": "ARCADE",
-      "engine": "WEB",
-      "tech": "HTML / CSS / JavaScript",
-      "tags": {
-        "es": "EJEMPLO JUGABLE",
-        "en": "PLAYABLE EXAMPLE"
-      },
-      "preview": {
-        "es": "TABLERO",
-        "en": "GAME BOARD"
-      },
-      "title": "Mosaico Solar",
-      "description": {
-        "es": "Desliza las piezas para reconstruir la secuencia.",
-        "en": "Slide the tiles to rebuild the sequence."
-      },
-      "specs": [
-        "WEB",
-        "PUZZLE"
-      ],
-      "link": {
-        "url": "./assets/arcade/index.html#mosaico",
-        "label": {
-          "es": "Jugar",
-          "en": "Play"
-        }
-      },
-      "details": {
-        "es": {
-          "challenge": "Desliza las piezas para reconstruir la secuencia.",
-          "solution": "Ordena los números del 1 al 8 y deja el hueco al final. Toca una pieza junto al hueco para deslizarla.",
-          "metrics": ""
-        },
-        "en": {
-          "challenge": "Slide the tiles to rebuild the sequence.",
-          "solution": "Order the numbers from 1 to 8 with the gap last. Tap a tile next to the gap to slide it.",
-          "metrics": ""
-        }
-      },
-      "page": "./juegos/mosaico-solar.html"
     }
   ]
 }

@@ -116,7 +116,7 @@ const translations = {
     'reel.next': 'Juego siguiente',
     'lab.sheet': 'Ver ficha',
     'lab.physics': 'Física en realidad virtual',
-    'lab.ai': 'IA de combate',
+    'lab.horror': 'Terror narrativo',
     'lab.crowds': 'Simulación de multitudes',
     'lab.top': 'Volver al inicio',
     'hero.badge': 'Disponible para nuevos proyectos',
@@ -191,7 +191,7 @@ const translations = {
     'reel.next': 'Next game',
     'lab.sheet': 'Project details',
     'lab.physics': 'Physics in virtual reality',
-    'lab.ai': 'Combat AI',
+    'lab.horror': 'Narrative horror',
     'lab.crowds': 'Crowd simulation',
     'lab.top': 'Back to top',
     'hero.badge': 'Available for new projects',
@@ -1224,10 +1224,6 @@ function renderModal(id, options) {
 }
 
 function openModal(id) {
-  if (id === 'game1') {
-    location.assign('./juegos/protocolo-aegis.html');
-    return;
-  }
   const data = getProjectDetails(id);
   if (!data || !dom.modal || !dom.modalBody) return;
 

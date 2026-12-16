@@ -1,4 +1,4 @@
-# Y3st — Portafolio
+# Y3st - Portafolio
 
 Sitio estático (HTML, CSS y JavaScript, sin build) con un portafolio bilingüe ES/EN, un fondo topográfico Three.js y una biblioteca de proyectos basada en JSON.
 
@@ -29,8 +29,8 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
   "mediaCode": "GAME.04",
   "engine": "UNITY",
   "tech": {
-    "es": "Unity • C# • Sistemas de combate",
-    "en": "Unity • C# • Combat systems"
+    "es": "Unity · C# · Sistemas de combate",
+    "en": "Unity · C# · Combat systems"
   },
   "tags": {
     "es": "VIDEOJUEGO // RPG",
@@ -76,17 +76,18 @@ Cada categoría crea automáticamente su botón de filtro. Si añades una catego
 - `id`: identificador único, sin espacios. Se usa para abrir la ficha técnica.
 - `category`: uno de los `id` del array `categories`.
 - `layout`: `featured` (tarjeta grande), `standard` (tarjeta normal) o `wide` (fila completa).
-- `visual`: `fluid`, `tactical`, `racer`, `boids` o cualquier otro valor para usar el arte genérico.
+- `visual`: `sweetdream`, `fluid`, `boids` o cualquier otro valor para usar el arte genérico.
 - `mediaCode` y `engine`: etiquetas cortas que aparecen sobre la portada.
 - `tech`: texto técnico de la tarjeta y de la ficha. Acepta un string o un objeto `{ "es": "...", "en": "..." }`.
 - `tags`, `preview`, `title`, `description`: textos bilingües. También aceptan un string si es igual en ambos idiomas.
 - `specs`: etiquetas cortas de la tarjeta.
 - `link.url`: URL opcional. Si está vacía, el enlace no se muestra. Si se rellena, se abre en una pestaña nueva.
 - `details`: contenido de la ficha técnica en español e inglés.
+- `page`: página propia del proyecto (por ejemplo `./juegos/sweet-dream.html`). Si existe, la tarjeta enlaza a ella en lugar de abrir el modal.
 
-### Ficha con tráiler y capturas
+### Ficha con capturas
 
-Los proyectos que incluyen `media` abren una ficha ampliada con tráiler, galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`demo-neon-drift`](./projects.json) es el ejemplo completo; su material ficticio vive en `assets/neon-drift/`.
+Los proyectos que incluyen `media` abren una ficha ampliada con galería, descripción y datos del juego. Los proyectos sin `media` conservan la ficha técnica compacta. [`sweet-dream`](./projects.json) es el ejemplo completo; su material vive en `assets/sweet-dream/`.
 
 ```json
 "media": {
@@ -106,22 +107,22 @@ Los proyectos que incluyen `media` abren una ficha ampliada con tráiler, galer�
   ]
 },
 "sheet": {
-  "eyebrow": { "es": "PROTOTIPO JUGABLE // BUILD 0.4.2", "en": "PLAYABLE PROTOTYPE // BUILD 0.4.2" },
+  "eyebrow": { "es": "DEMO EN DESARROLLO // BUILD 0.1", "en": "WORK IN PROGRESS // BUILD 0.1" },
   "overview": { "es": "Descripción larga del juego.", "en": "Long game overview." },
   "facts": [
-    { "label": { "es": "Género", "en": "Genre" }, "value": { "es": "Racing arcade", "en": "Arcade racing" } }
+    { "label": { "es": "Género", "en": "Genre" }, "value": { "es": "Terror", "en": "Horror" } }
   ],
   "features": [
-    { "title": { "es": "Derrape vectorial", "en": "Vector drifting" }, "text": { "es": "Detalle del sistema.", "en": "System detail." } }
+    { "title": { "es": "Sistema", "en": "System" }, "text": { "es": "Detalle del sistema.", "en": "System detail." } }
   ],
   "tech": [
-    { "label": { "es": "Motor", "en": "Engine" }, "value": "Unity 6 · URP" }
+    { "label": { "es": "Motor", "en": "Engine" }, "value": "Unity" }
   ],
-  "note": { "es": "Material de demostración.", "en": "Demo material." }
+  "note": { "es": "Material del proyecto.", "en": "Project material." }
 }
 ```
 
-- `media.video`: `src` y `poster` aceptan rutas relativas (`./assets/...`) o URLs. Se recomienda MP4 H.264; `duration` es solo la etiqueta del HUD y `caption` es el pie de vídeo.
+- `media.video`: `src` y `poster` aceptan rutas relativas (`./assets/...`) o URLs. Se recomienda MP4 H.264; `duration` es solo la etiqueta del HUD y `caption` es el pie de vídeo. Un proyecto puede tener solo `gallery`.
 - `media.gallery`: cada captura usa `src`, `alt` y `caption`. La ficha alterna a una columna en móvil.
 - `sheet`: todos los bloques son opcionales. `facts`, `features` y `tech` se ocultan si están vacíos.
 - El vídeo se reproduce silenciado y en bucle solo al abrir la ficha. Se pausa al cerrarla y al cambiar de idioma (en este último caso conserva la posición); no se reproduce automáticamente con `prefers-reduced-motion`.
@@ -129,9 +130,20 @@ Los proyectos que incluyen `media` abren una ficha ampliada con tráiler, galer�
 
 ### Arte de la tarjeta
 
-Las portadas de los proyectos actuales viven como plantillas SVG en `index.html` (`art-fluid`, `art-tactical`, `art-racer`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
+Las portadas de los proyectos actuales viven como plantillas SVG o de imagen en `index.html` (`art-sweetdream`, `art-fluid`, `art-boids`). Cualquier otro valor de `visual` genera una portada procedural con el título, la categoría y el color de la categoría.
 
-> `demo-neon-drift` es una entrada de ejemplo (marcada como `DEMO` en la tarjeta) para probar el layout `wide`, los filtros y la ficha con medios. Elimina su objeto de `projects.json`, la plantilla `art-racer` y `assets/neon-drift/` cuando publiques contenido real.
+## Sweet Dream
+
+`juegos/sweet-dream.html` es la ficha ambientada de *Sweet Dream: Pesadilla en la Fábrica Abandonada*. Usa `juegos/juego.css` como base y añade su propio CSS dentro de la página: paleta violeta, scanlines CRT, tipografía de terror y marcos de monitor. Las capturas y la portada del CD están en `assets/sweet-dream/`:
+
+| Archivo | Uso |
+| --- | --- |
+| `cover.png` | Portada del CD en la ficha y en el reel del hero |
+| `menu.png` | Menú principal, portada de la tarjeta y fondo del footer |
+| `options.png` | Captura de opciones por cassettes |
+| `factory.png` | Bloque de exploración en Unity |
+
+La carpeta original `juegos/Sweet Dream/` se conserva como material fuente.
 
 ## Añadir una categoría
 
@@ -170,4 +182,3 @@ La detección se hace al cargar, a partir de los núcleos y la memoria disponibl
 Con `prefers-reduced-motion`, sin WebGL, si falla la creación del contexto o se pierde el contexto gráfico, el canvas se sustituye por un respaldo topográfico estático (`.scene-static`). En móvil y pantallas de 900 px o menos también se sustituyen los desenfoques en vivo por fondos sólidos.
 
 La barra de carga espera a que la escena y `projects.json` terminen, pero cada etapa se cierra también si falla, y un watchdog la retira a los 6.5 s como máximo. Un fallo de WebGL no bloquea el catálogo.
-

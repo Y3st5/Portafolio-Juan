@@ -2,13 +2,8 @@
   const reel = document.querySelector('.featured-reel');
   const cover = reel.querySelector('.disc-art');
   const surface = reel.querySelector('.reel-swipe');
-  const demos = [['lumen', 'Lumen'], ['eco', 'Eco Prisma', 'eco-prisma'], ['mosaico', 'Mosaico Solar', 'mosaico-solar']];
   const slides = [
-    {id:'demo-neon-drift', title:'Neon Drift', tech:'Unity / Gameplay', page:'./juegos/neon-drift.html', key:'neon', art:'assets/neon-drift/poster.webp'},
-    ...demos.map(([key,title,slug = key]) => ({
-      id:'arcade-' + key, title, tech:'Web / Puzzle',
-      page:'./juegos/' + slug + '.html', key, art:'assets/arcade/' + key + '.png'
-    }))
+    {id:'sweet-dream', title:'Sweet Dream', tech:'Unity / Terror', page:'./juegos/sweet-dream.html', key:'sweet', art:'assets/sweet-dream/cover.png'}
   ];
   let index = 0;
   let drag = null;
@@ -21,13 +16,15 @@
   const music = reel.querySelector('audio');
   const volume = reel.querySelector('.reel-volume');
   function updateVolume() {
-    music.volume = volume.valueAsNumber / 100;
+    if (music && volume) music.volume = volume.valueAsNumber / 100;
   }
-  updateVolume();
-  volume.addEventListener('input', updateVolume);
+  if (volume) {
+    updateVolume();
+    volume.addEventListener('input', updateVolume);
+  }
 
   function playMusic() {
-    if (music.paused) music.play().catch(() => {});
+    if (music && music.paused && music.src) music.play().catch(() => {});
   }
   // Retry on a user gesture if the browser blocks audible autoplay.
   playMusic();
@@ -65,7 +62,10 @@
     reel.querySelector('.disc-name').textContent = slide.title;
     reel.querySelector('small').textContent = slide.tech;
     reel.querySelector('.reel-title').textContent = slide.title;
-    music.src = 'assets/music/' + slide.id + '.mp3';
+    if (music) {
+      if (slide.music) music.src = slide.music;
+      else music.removeAttribute('src');
+    }
     playMusic();
     await glide(edge, 0, 340, 'cubic-bezier(.16,.76,.24,1)');
     busy = false;

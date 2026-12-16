@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sweet Dream: Pesadilla en la Fábrica Abandonada. Juego de terror en primera persona ambientado en una fábrica de juguetes abandonada, desarrollado en Unity y C#.">
+<meta name="theme-color" content="#0b0410">
+<title>Sweet Dream · Pesadilla en la Fábrica Abandonada · Y3st</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Eater&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juego.css">
+<style>
+  /* ============================================================
+     SWEET DREAM — FICHA AMBIENTADA
+     Fábrica abandonada · FACTORY OS v1.0.3 · junio de 2004
+     ============================================================ */
+  :root {
+    --sd-ink: #ded3ee;
+    --sd-dim: #a99cbe;
+    --sd-purple: #c56cff;
+    --sd-deep: #b03ad6;
+    --sd-line: rgba(197, 108, 255, .28);
+    --sd-panel: rgba(20, 10, 28, .72);
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 45% at 78% 8%, rgba(120, 30, 160, .42), transparent 60%),
+      radial-gradient(ellipse 55% 40% at 8% 38%, rgba(62, 24, 96, .4), transparent 65%),
+      radial-gradient(ellipse 80% 60% at 50% 120%, rgba(60, 12, 78, .5), transparent 60%),
+      #07030b;
+    color: var(--sd-ink);
+    font-family: "VT323", ui-monospace, "Cascadia Mono", monospace;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    letter-spacing: .01em;
+  }
+
+  /* Scanlines and CRT vignette over the whole sheet. */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+  }
+  body::before {
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+    opacity: .5;
+    mix-blend-mode: multiply;
+  }
+  body::after {
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(4, 1, 8, .72) 100%),
+      radial-gradient(ellipse 38% 38% at 50% 42%, rgba(140, 40, 180, .08), transparent 70%);
+    z-index: 10;
+  }
+
+  main { position: relative; z-index: 1; max-width: 64rem; }
+
+  nav { border-bottom-color: var(--sd-line); }
+  nav a { text-decoration: none; letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+  nav a:hover { color: #f0d6ff; }
+
+  a, small, dt { color: var(--sd-purple); }
+
+  .sd-kicker {
+    font-size: .95rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--sd-dim);
+    margin: 0 0 .4rem;
+  }
+
+  .sd-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin: clamp(2rem, 6vw, 4.5rem) 0 2.5rem;
+  }
+
+  h1 {
+    font-family: "Eater", "Cinzel Decorative", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(3.1rem, 8vw, 6.4rem);
+    line-height: .92;
+    letter-spacing: .015em;
+    margin: .2rem 0 .8rem;
+    color: #f4e6ff;
+    text-shadow:
+      0 0 1px #fff,
+      0 0 14px rgba(197, 108, 255, .55),
+      0 0 44px rgba(176, 58, 214, .38);
+    animation: sd-flicker 7s infinite steps(1, end);
+  }
+
+  .sd-sub {
+    display: block;
+    margin-top: 1rem;
+    font-family: "VT323", ui-monospace, monospace;
+    font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sd-purple);
+    text-shadow: 0 0 12px rgba(176, 58, 214, .5);
+  }
+
+  .sd-lede {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    color: #cfc2e0;
+    max-width: 46ch;
+  }
+
+  .sd-warning {
+    display: inline-block;
+    margin-top: .4rem;
+    padding: .5rem .9rem;
+    border: 1px dashed var(--sd-line);
+    border-radius: .3rem;
+    background: rgba(30, 10, 40, .5);
+    color: var(--sd-dim);
+    font-size: .92rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .sd-cover { margin: 0; position: relative; }
+  .sd-disc {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    filter: drop-shadow(0 18px 42px rgba(0, 0, 0, .85)) saturate(1.08);
+  }
+  .sd-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.075);
+    animation: sd-hover 9s ease-in-out infinite;
+  }
+  /* Cubre el taladro central del CD y su borde impreso. */
+  .sd-disc::after {
+    content: "";
+    position: absolute;
+    inset: 41.5%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f2eef4 0 10%, #c4bfcc 22%, #8d8798 46%, #e4dfe9 64%, #5f5a6b 100%);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .4), inset 0 0 10px rgba(0, 0, 0, .65);
+  }
+  .sd-cover figcaption {
+    margin-top: .6rem;
+    text-align: center;
+    color: var(--sd-dim);
+    font-size: .9rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  /* Monitors and screenshots. */
+  .gallery { gap: 1.2rem; }
+  .gallery figure {
+    background: var(--sd-panel);
+    border: 1px solid var(--sd-line);
+    border-radius: .45rem;
+    padding: .55rem;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, .75), 0 12px 34px rgba(0, 0, 0, .55);
+  }
+  .gallery img {
+    height: auto;
+    border-radius: .25rem;
+    border: 1px solid rgba(197, 108, 255, .2);
+    filter: saturate(1.05) contrast(1.06);
+  }
+  .gallery figcaption {
+    padding: .6rem .25rem .2rem;
+    color: var(--sd-dim);
+    font-size: .95rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  section, dl {
+    border-top-color: var(--sd-line);
+    margin-top: 2.4rem;
+  }
+
+  h2 {
+    font-family: "VT323", ui-monospace, monospace;
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #ead9fb;
+    margin: 0 0 .8rem;
+  }
+  h2::before {
+    content: "▍";
+    color: var(--sd-purple);
+    margin-right: .35rem;
+  }
+
+  p, dd { color: #c6b8d8; max-width: 72ch; }
+
+  .sd-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1px;
+    background: var(--sd-line);
+    border: 1px solid var(--sd-line);
+    border-radius: .45rem;
+    overflow: hidden;
+  }
+  .sd-facts > div { background: #0d0713; padding: .9rem 1rem; }
+  .sd-facts dt {
+    font-size: .82rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sd-dim);
+    margin: 0 0 .2rem;
+  }
+  .sd-facts dd { margin: 0; color: #efe4fb; font-size: 1.02rem; }
+
+  .sd-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .sd-feature {
+    position: relative;
+    background: var(--sd-panel);
+    border: 1px solid var(--sd-line);
+    border-radius: .45rem;
+    padding: 1.1rem 1.15rem;
+  }
+  .sd-feature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.1rem;
+    right: 1.1rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(197, 108, 255, .8), transparent);
+  }
+  .sd-feature h3 {
+    margin: 0 0 .45rem;
+    font-family: "VT323", monospace;
+    font-size: 1.2rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #e9d3ff;
+  }
+  .sd-feature p { margin: 0; font-size: .98rem; }
+
+  .sd-tech { display: grid; gap: .55rem; }
+  .sd-tech > div {
+    display: grid;
+    grid-template-columns: minmax(7rem, .4fr) 1fr;
+    gap: 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px dashed rgba(197, 108, 255, .16);
+  }
+  .sd-tech dt {
+    margin: 0;
+    font-size: .85rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--sd-dim);
+  }
+  .sd-tech dd { margin: 0; }
+
+  .sd-deep { display: grid; gap: 1rem; }
+  .sd-deep > div {
+    padding: 1rem 1.15rem;
+    border-left: 2px solid var(--sd-purple);
+    background: linear-gradient(90deg, rgba(70, 20, 95, .38), transparent 75%);
+  }
+  .sd-deep strong {
+    display: block;
+    margin-bottom: .3rem;
+    font-size: .85rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--sd-purple);
+  }
+  .sd-deep p { margin: 0; }
+
+  .sd-note {
+    margin-top: 2.4rem;
+    padding: 1rem 1.15rem;
+    border: 1px dashed var(--sd-line);
+    border-radius: .4rem;
+    color: var(--sd-dim);
+    font-size: .95rem;
+  }
+
+  .sd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 2.2rem;
+    padding: .7rem 1.2rem;
+    border: 1px solid var(--sd-line);
+    border-radius: 2rem;
+    background: rgba(30, 12, 40, .65);
+    color: #f0dcff;
+    text-decoration: none;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .9rem;
+  }
+  .sd-back:hover { background: rgba(70, 24, 95, .8); border-color: var(--sd-purple); }
+
+  @keyframes sd-flicker {
+    0%, 6%, 8%, 12%, 55%, 57%, 100% { opacity: 1; }
+    7% { opacity: .55; }
+    11% { opacity: .75; }
+    56% { opacity: .68; }
+  }
+  @keyframes sd-hover {
+    0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+    50% { transform: translateY(-8px) rotate(1.2deg); }
+  }
+
+  @media (max-width: 820px) {
+    .sd-hero { grid-template-columns: 1fr; gap: 2rem; }
+    .sd-cover { max-width: 300px; margin-inline: auto; }
+  }
+
+  @media (max-width: 520px) {
+    h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+    .sd-sub { font-size: 1rem; letter-spacing: .1em; }
+    .sd-tech > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1, .sd-cover img { animation: none; }
+    body::before { opacity: .28; }
+  }
+</style>
+<script defer src="idioma.js"></script>
+</head>
+<body style="--accent:#c56cff">
+<main>
+  <nav><a href="../index.html#proyectos">Y3st / <span data-en="Projects">Proyectos</span></a></nav>
+
+  <header class="sd-hero">
+    <div>
+      <p class="sd-kicker">FACTORY OS v1.0.3 // JUN 24 2004 — 23:47</p>
+      <h1><span data-en="Sweet Dream">Sweet Dream</span>
+        <span class="sd-sub" data-en="Nightmare at the Abandoned Factory">Pesadilla en la Fábrica Abandonada</span>
+      </h1>
+      <p class="sd-lede" data-en="The factory closed years ago, but the computer is still on. A 2004 operating system, four cassette tapes and a plush mascot that keeps smiling at you from the dark.">La fábrica cerró hace años, pero el ordenador sigue encendido. Un sistema operativo de 2004, cuatro cintas de cassette y una mascota de felpa que no deja de sonreírte desde la oscuridad.</p>
+      <p class="sd-warning" data-en="Psychological horror · flashing lights · no combat">Terror psicológico · luces intermitentes · sin combate</p>
+    </div>
+    <figure class="sd-cover">
+      <div class="sd-disc">
+        <img src="../assets/sweet-dream/cover.png" alt="Portada de Sweet Dream con un dinosaurio de felpa morado en una fábrica abandonada." width="1248" height="1248" loading="eager" decoding="async">
+      </div>
+      <figcaption data-en="Official cover">Portada oficial</figcaption>
+    </figure>
+  </header>
+
+  <div class="gallery">
+    <figure>
+      <img src="../assets/sweet-dream/menu.png" alt="Menú principal de Sweet Dream: logotipo sobre una habitación violeta con un monitor CRT y las opciones Jugar, Opciones y Salir." width="1008" height="659" loading="lazy" decoding="async">
+      <figcaption><span data-en="Main menu // FACTORY OS v1.0.3">Menú principal // FACTORY OS v1.0.3</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/sweet-dream/options.png" alt="Pantalla de opciones con un monitor mostrando Sweet Dream OS y cuatro cassettes: General, Sonidos, Controles y Créditos." width="1008" height="659" loading="lazy" decoding="async">
+      <figcaption><span data-en="Options on cassette tapes">Opciones por cassettes</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/sweet-dream/factory.png" alt="Editor de Unity con una gasolinera y una fábrica de neón en una calle nocturna cubierta de niebla violeta." width="1008" height="659" loading="lazy" decoding="async">
+      <figcaption><span data-en="Exploration block in Unity">Bloque de exploración en Unity</span></figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <h2 data-en="Overview">Descripción general</h2>
+    <p data-en="Sweet Dream is a first-person horror game set in an abandoned toy factory. The player arrives at a facility that has been closed for years and finds a computer still running, dated June 24, 2004, and an operating system that behaves as if someone used it minutes ago. Purple fog, sodium lights, industrial corridors and a plush mascot watching from posters, monitors and the dark build the atmosphere. The menu, options and game files live inside that diegetic operating system: choosing an option means inserting a cassette.">Sweet Dream es un juego de terror en primera persona ambientado en una fábrica de juguetes abandonada. El jugador llega a una instalación que lleva años cerrada y encuentra un equipo encendido, con la fecha del 24 de junio de 2004, y un sistema operativo que sigue funcionando como si alguien lo hubiera usado hace minutos. La atmósfera se construye con niebla violeta, luces de sodio, pasillos industriales y una mascota de felpa que observa desde los carteles, los monitores y la oscuridad. El menú, las opciones y los archivos del juego viven dentro de ese sistema operativo diegético: elegir una opción es insertar un cassette.</p>
+  </section>
+
+  <section>
+    <h2 data-en="Game facts">Ficha del juego</h2>
+    <dl class="sd-facts">
+      <div><dt data-en="Genre">Género</dt><dd data-en="First-person psychological horror">Terror psicológico en primera persona</dd></div>
+      <div><dt data-en="Setting">Ambientación</dt><dd data-en="Abandoned toy factory, 2004">Fábrica de juguetes abandonada, 2004</dd></div>
+      <div><dt data-en="Camera">Cámara</dt><dd data-en="First person">Primera persona</dd></div>
+      <div><dt data-en="Platform">Plataforma</dt><dd>PC (Windows)</dd></div>
+      <div><dt data-en="Engine">Motor</dt><dd>Unity · C#</dd></div>
+      <div><dt data-en="Status">Estado</dt><dd data-en="Demo in development">Demo en desarrollo</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2 data-en="Key systems">Sistemas clave</h2>
+    <div class="sd-features">
+      <article class="sd-feature">
+        <h3 data-en="Diegetic interface">Interfaz diegética</h3>
+        <p data-en="The menu and options are part of the world: a 2004 operating system shown on a CRT monitor, with a cassette tape for each setting.">El menú y las opciones son parte del mundo: un sistema operativo de 2004 mostrado en un monitor CRT, con una cinta de cassette para cada ajuste.</p>
+      </article>
+      <article class="sd-feature">
+        <h3 data-en="Factory atmosphere">Atmósfera de fábrica</h3>
+        <p data-en="Purple fog, sodium lights, worn posters and metal catwalks build a space that feels abandoned but never entirely empty.">Niebla violeta, luces de sodio, carteles desgastados y pasarelas metálicas construyen un espacio que parece abandonado pero nunca del todo vacío.</p>
+      </article>
+      <article class="sd-feature">
+        <h3 data-en="The mascot">La mascota</h3>
+        <p data-en="A plush dinosaur inherited from the factory's old adverts appears on posters, boxes and tapes: always smiling, always facing the player.">Un dinosaurio de felpa heredado de los viejos anuncios de la fábrica aparece en carteles, cajas y cintas: siempre sonriendo, siempre mirando hacia el jugador.</p>
+      </article>
+      <article class="sd-feature">
+        <h3 data-en="Horror without combat">Terror sin combate</h3>
+        <p data-en="Tension comes from exploration, sound and reading clues. There are no weapons: only decisions about what to switch on and what to leave off.">La tensión nace de la exploración, el sonido y la lectura de pistas. No hay armas: solo decisiones sobre qué encender y qué dejar apagado.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Tech sheet">Ficha técnica</h2>
+    <dl class="sd-tech">
+      <div><dt data-en="Engine">Motor</dt><dd>Unity</dd></div>
+      <div><dt data-en="Language">Lenguaje</dt><dd>C#</dd></div>
+      <div><dt data-en="Rendering">Render</dt><dd data-en="Volumetric lighting · purple fog · CRT post-processing">Iluminación volumétrica · niebla morada · post-proceso CRT</dd></div>
+      <div><dt data-en="Interaction">Interacción</dt><dd data-en="First-person exploration · inspectable objects">Exploración en primera persona · objetos inspeccionables</dd></div>
+      <div><dt data-en="UI">UI</dt><dd data-en="In-world diegetic menu">Menú diegético dentro del juego</dd></div>
+      <div><dt data-en="Audio">Audio</dt><dd data-en="Industrial ambience · tube hum · tapes">Ambiente industrial · zumbido de tubos · cintas</dd></div>
+    </dl>
+  </section>
+
+  <section class="sd-deep">
+    <h2 data-en="Behind the prototype">Detrás del prototipo</h2>
+    <div>
+      <strong data-en="The challenge">El reto</strong>
+      <p data-en="Build horror with limited resources: a single industrial location, scarce light and a recognisable mascot without relying on cheap jump scares or combat.">Construir terror con recursos limitados: un único escenario industrial, poca luz y una mascota reconocible sin depender de sustos fáciles ni de combate.</p>
+    </div>
+    <div>
+      <strong data-en="Implementation">Implementación</strong>
+      <p data-en="A purple volumetric lighting setup, positional audio and a diegetic interface that blends the game menu with a 2004 operating system. Exploration relies on physical clues: notes, tapes and boxes.">Un sistema de iluminación volumétrica morada, sonido posicional y una interfaz diegética que mezcla el menú del juego con un sistema operativo de 2004. La exploración se apoya en pistas físicas: notas, cintas y cajas.</p>
+    </div>
+    <div>
+      <strong data-en="Current build">Estado actual</strong>
+      <p data-en="Playable demo with a diegetic menu, cassette-based options and a first 3D exploration block.">Demo funcional con menú diegético, opciones por cassettes y primer bloque de exploración 3D jugable.</p>
+    </div>
+  </section>
+
+  <p class="sd-note" data-en="Personal project in development. Screenshots come from the current demo and content may change before release.">Proyecto personal en desarrollo. Las capturas pertenecen a la demo actual y el contenido puede cambiar antes del lanzamiento.</p>
+
+  <a class="sd-back" href="../index.html#proyectos">← <span data-en="Back to projects">Volver a proyectos</span></a>
+</main>
+</body>
+</html>
